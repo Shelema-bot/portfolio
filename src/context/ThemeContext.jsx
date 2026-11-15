@@ -2,14 +2,19 @@ import { createContext, useContext, useState, useEffect } from "react";
 
 const ThemeContext = createContext();
 
+export const THEMES = [
+  { id: "dark", label: "Dark Midnight", short: "Dark", icon: "🌙", accent: "#38bdf8" },
+  { id: "light", label: "Clean Studio", short: "Light", icon: "☀️", accent: "#2563eb" },
+  { id: "violet", label: "Royal Amethyst", short: "Violet", icon: "🔮", accent: "#a855f7" },
+  { id: "emerald", label: "Emerald FinTech", short: "Emerald", icon: "💎", accent: "#10b981" },
+  { id: "amber", label: "Sunset Amber", short: "Sunset", icon: "🌅", accent: "#f59e0b" },
+];
+
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     const saved = localStorage.getItem("shelema_theme");
-    if (saved === "light" || saved === "dark") {
-      return saved;
-    }
-    // Default to dark mode as requested for sleek developer look
-    return "dark";
+    const valid = THEMES.find((t) => t.id === saved);
+    return valid ? saved : "dark";
   });
 
   useEffect(() => {
@@ -19,11 +24,26 @@ export function ThemeProvider({ children }) {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+    setTheme((prev) => {
+      const idx = THEMES.findIndex((t) => t.id === prev);
+      const nextIdx = (idx + 1) % THEMES.length;
+      return THEMES[nextIdx].id;
+    });
   };
 
+  const currentTheme = THEMES.find((t) => t.id === theme) || THEMES[0];
+
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme, isDark: theme === "dark" }}>
+    <ThemeContext.Provider
+      value={{
+        theme,
+        setTheme,
+        toggleTheme,
+        currentTheme,
+        themes: THEMES,
+        isDark: theme !== "light",
+      }}
+    >
       {children}
     </ThemeContext.Provider>
   );

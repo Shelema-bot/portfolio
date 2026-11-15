@@ -297,6 +297,50 @@
   color: var(--text-muted);
 }
 
+[data-theme="light"] .portrait-avatar-halo-pulse {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #06b6d4 100%);
+  box-shadow: 0 10px 40px rgba(124, 58, 237, 0.28), 0 0 30px rgba(37, 99, 235, 0.2);
+}
+
+[data-theme="light"] .caption-role {
+  color: #7c3aed;
+  font-weight: 700;
+}
+
+[data-theme="light"] .home-highlights-row {
+  background: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .highlight-cell:nth-child(1) .highlight-label {
+  color: #2563eb;
+}
+
+[data-theme="light"] .highlight-cell:nth-child(2) .highlight-label {
+  color: #059669;
+}
+
+[data-theme="light"] .highlight-cell:nth-child(3) .highlight-label {
+  color: #7c3aed;
+}
+
+[data-theme="light"] .highlight-cell:nth-child(4) .highlight-label {
+  color: #d97706;
+}
+
+[data-theme="light"] .location-pill {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.06), rgba(124, 58, 237, 0.06));
+  border-color: rgba(124, 58, 237, 0.25);
+  color: #334155;
+}
+
+[data-theme="light"] .contact-pill:hover {
+  color: #2563eb;
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.06);
+}
+
 /* Comprehensive Responsive Breakpoints */
 @media (max-width: 1024px) {
   .home-container {

@@ -86,6 +86,21 @@
   color: var(--primary);
 }
 
+[data-theme="light"] .logo-highlight {
+  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .logo-dot {
+  color: #7c3aed;
+}
+
+[data-theme="light"] .logo-avatar-frame {
+  border: 2px solid #7c3aed;
+  box-shadow: 0 0 14px rgba(124, 58, 237, 0.35);
+}
+
 /* Row 1 Top Controls (Lang, Theme, Resume, Mobile Toggle) */
 .navbar-top-controls {
   display: flex;
@@ -193,7 +208,11 @@
   flex: 1;
 }
 
-/* Theme Toggle Button */
+/* Multi-Theme Selector */
+.theme-switcher {
+  position: relative;
+}
+
 .theme-toggle-btn {
   display: flex;
   align-items: center;
@@ -204,23 +223,97 @@
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
   color: var(--text-main);
-  font-size: 15px;
+  font-size: 16px;
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .theme-toggle-btn:hover {
   border-color: var(--primary);
+  transform: scale(1.06);
+}
+
+.theme-current-emoji {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.theme-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-focus);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg), 0 10px 30px rgba(0, 0, 0, 0.45);
+  padding: 8px;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1200;
+  animation: dropdown-fade 0.2s ease;
+}
+
+[data-theme="light"] .theme-dropdown {
+  background: #ffffff;
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
+
+.theme-dropdown-header {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-muted);
+  padding: 4px 10px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 2px;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-main);
+  font-size: 13px;
+  text-align: left;
+  transition: all 0.2s ease;
+  width: 100%;
+  cursor: pointer;
+}
+
+.theme-option:hover {
+  background: rgba(var(--primary-rgb), 0.12);
   color: var(--primary);
-  transform: rotate(15deg) scale(1.05);
 }
 
-.theme-icon.sun {
-  color: #f59e0b;
+.theme-option.active {
+  background: rgba(var(--primary-rgb), 0.18);
+  color: var(--primary);
+  font-weight: 700;
 }
 
-.theme-icon.moon {
-  color: #38bdf8;
+.theme-option-emoji {
+  font-size: 15px;
+}
+
+.theme-option-name {
+  flex: 1;
+}
+
+.theme-color-chip {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 6px currentColor;
 }
 
 /* Desktop CV Button */

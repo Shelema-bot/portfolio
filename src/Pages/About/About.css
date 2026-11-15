@@ -124,6 +124,24 @@
   flex-shrink: 0;
 }
 
+[data-theme="light"] .about-info-card:nth-child(1) .info-icon-box {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.25);
+}
+
+[data-theme="light"] .about-info-card:nth-child(2) .info-icon-box {
+  background: rgba(124, 58, 237, 0.12);
+  color: #7c3aed;
+  border-color: rgba(124, 58, 237, 0.25);
+}
+
+[data-theme="light"] .about-info-card:nth-child(3) .info-icon-box {
+  background: rgba(5, 150, 105, 0.12);
+  color: #059669;
+  border-color: rgba(5, 150, 105, 0.25);
+}
+
 .info-card-text {
   flex: 1;
   text-align: left;

@@ -499,6 +499,24 @@
   background: #f59e0b;
 }
 
+[data-theme="light"] .slideshow-timer-bar-fill {
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #0891b2 100%);
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.4);
+}
+
+[data-theme="light"] .slideshow-category-pill {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(124, 58, 237, 0.08));
+  border-color: rgba(124, 58, 237, 0.3);
+  color: #7c3aed;
+}
+
+[data-theme="light"] .slideshow-dot-btn.active {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.35);
+}
+
 /* Slideshow Controls Panel (Bottom) */
 .slideshow-controls-panel {
   margin-top: 36px;

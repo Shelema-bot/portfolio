@@ -19,9 +19,10 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
+  const [themeDropdownOpen, setThemeDropdownOpen] = useState(false);
   const [worksDropdownOpen, setWorksDropdownOpen] = useState(false);
 
-  const { toggleTheme, isDark } = useTheme();
+  const { theme, setTheme, currentTheme, themes } = useTheme();
   const { lang, setLang, t } = useLanguage();
 
   useEffect(() => {
@@ -66,6 +67,9 @@ function Navbar() {
     const handleOutsideClick = (e) => {
       if (!e.target.closest(".lang-switcher")) {
         setLangDropdownOpen(false);
+      }
+      if (!e.target.closest(".theme-switcher")) {
+        setThemeDropdownOpen(false);
       }
       if (!e.target.closest(".nav-dropdown-item")) {
         setWorksDropdownOpen(false);
@@ -175,19 +179,45 @@ function Navbar() {
                 )}
               </div>
 
-              {/* Theme Toggle Button (Light & Dark Mode) */}
-              <button
-                className="theme-toggle-btn"
-                onClick={toggleTheme}
-                aria-label={`Switch to ${isDark ? "Light" : "Dark"} Mode`}
-                title={isDark ? t.nav.themeLight : t.nav.themeDark}
-              >
-                {isDark ? (
-                  <FaSun className="theme-icon sun" />
-                ) : (
-                  <FaMoon className="theme-icon moon" />
+              {/* Multi-Theme Selector: Dark, Light, Violet, Emerald, Amber */}
+              <div className="theme-switcher">
+                <button
+                  className="theme-toggle-btn"
+                  onClick={() => {
+                    setThemeDropdownOpen(!themeDropdownOpen);
+                    setLangDropdownOpen(false);
+                  }}
+                  aria-label="Select Theme Mode"
+                  title={`Current Theme: ${currentTheme.label} (Click to change)`}
+                >
+                  <span className="theme-current-emoji">{currentTheme.icon}</span>
+                </button>
+
+                {themeDropdownOpen && (
+                  <div className="theme-dropdown">
+                    <div className="theme-dropdown-header">
+                      <span>Themes</span>
+                    </div>
+                    {themes.map((th) => (
+                      <button
+                        key={th.id}
+                        className={`theme-option ${theme === th.id ? "active" : ""}`}
+                        onClick={() => {
+                          setTheme(th.id);
+                          setThemeDropdownOpen(false);
+                        }}
+                      >
+                        <span className="theme-option-emoji">{th.icon}</span>
+                        <span className="theme-option-name">{th.label}</span>
+                        <span
+                          className="theme-color-chip"
+                          style={{ backgroundColor: th.accent }}
+                        />
+                      </button>
+                    ))}
+                  </div>
                 )}
-              </button>
+              </div>
 
               {/* Desktop CV Download - Hidden on Mobile */}
               <a
