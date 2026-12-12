@@ -337,7 +337,7 @@ function SearchModal({ isOpen, onClose }) {
           <span>
             <kbd>/</kbd> or <kbd>Ctrl K</kbd> to open
           </span>
-          <span>Powered by fuzzy search</span>
+          <span>Token + substring search</span>
         </div>
       </div>
     </div>
