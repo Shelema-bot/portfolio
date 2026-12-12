@@ -1,0 +1,41 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "Cookie Consent system: context, banner, preferences modal, Privacy page, ThemeContext guard, Footer extensions. Independent of FEAT-003 (Zip Trail game logic) but depends on FEAT-001 bootstrap.",
+  "status": "completed",
+  "steps": [
+    "Create src/context/CookieConsentContext.jsx. Export CookieConsentProvider and useConsent hook. localStorage key: 'cookie_consent_v1', shape: { version: 1, timestamp: ISO string, necessary: true, preferences: boolean, analytics: boolean }. State: consent (null = not yet decided), isPreferencesOpen (bool). Functions: updateConsent({ necessary, preferences, analytics }) — writes localStorage, closes modal, dynamically imports @vercel/analytics inject() if analytics is true. openPreferences() / closePreferences(). If preferences is false when updateConsent is called: delete localStorage.getItem('shelema_theme') and iterate localStorage keys deleting all matching /^zt_best_/. On mount (useEffect): read cookie_consent_v1 from localStorage; if present parse it and restore consent state; if analytics was previously accepted, dynamically import @vercel/analytics and call inject(). Set window.__cookiePrefsAllowed = () => consent?.preferences === true (update this whenever consent changes). Export: { consent, updateConsent, openPreferences, closePreferences, isPreferencesOpen }.",
+    "Create src/Components/CookieConsent/CookieConsent.jsx. Renders a fixed bottom banner (z-index 9999) only when consent is null (first visit, no stored choice). Three buttons: 'Accept All' calls updateConsent({ necessary:true, preferences:true, analytics:true }); 'Reject Non-Essential' calls updateConsent({ necessary:true, preferences:false, analytics:false }); 'Manage Preferences' calls openPreferences(). Include a link to /privacy using react-router-dom Link. All buttons have aria-label. Banner must not permanently obscure main content — position:fixed bottom:0 with enough padding-bottom on body is handled by CSS. Animation: slide-up on mount, wrapped in @media (prefers-reduced-motion: no-preference).",
+    "Create src/Components/CookieConsent/CookieConsent.css. Use CSS variables --clr-primary, --clr-deep, --clr-light, --clr-bg. z-index: 9999. Responsive down to 320px. Dark/light theme via data-theme on html (match existing pattern). Slide-up animation only under @media (prefers-reduced-motion: no-preference).",
+    "Create src/Components/CookieConsent/CookiePreferencesModal.jsx. Opens when isPreferencesOpen is true (useConsent()). Three toggle rows: Necessary (always on, disabled toggle), Preferences (default: current consent value or true), Analytics (default: current consent value or false). Save button calls updateConsent with chosen values; Cancel/Close calls closePreferences(). Fully keyboard navigable: trap focus inside modal when open, Escape closes it. aria-modal='true', role='dialog', aria-label='Cookie Preferences'. Import and render this component inside CookieBanner or directly in App.jsx alongside CookieBanner — render it in App.jsx so it always mounts.",
+    "Create src/Components/CookieConsent/CookiePreferencesModal.css. Modal overlay z-index 10000. Backdrop blur. Responsive. Animation wrapped in prefers-reduced-motion. Toggle switches styled with brand colors.",
+    "Create src/Pages/Privacy/Privacy.jsx. A standalone page (no Navbar/Footer — import them, same as the main layout would). Actually: import Navbar and Footer and render them wrapping the content so the page looks consistent. Content: plain-language Privacy & Cookie Policy. Sections: What data we collect, Cookies (Necessary, Preferences, Analytics), Third-party services (Vercel Analytics — TODO: add your Vercel Analytics ID), Your rights, Contact. Mark all user-specific details with /* TODO: ... */ comments. Use useLanguage() for the page title/subtitle, t.privacy keys. Add a 'Back to Home' Link using react-router-dom.",
+    "Create src/Pages/Privacy/Privacy.css. Styled with brand palette. Responsive. Max-width prose column.",
+    "Edit src/context/ThemeContext.jsx: in the useEffect that calls localStorage.setItem('shelema_theme', theme), guard it: before writing, check window.__cookiePrefsAllowed?.() — if that returns false (or is undefined and cookie_consent_v1 key exists with preferences:false), skip the write. Reading from localStorage on init is still allowed unconditionally. This prevents theme persistence when preferences consent is withdrawn.",
+    "Edit src/Components/Footer/Footer.jsx: In the footer-bottom div, add two new items: (1) a <button> with onClick={openPreferences} and text from t.footer.cookieSettings — import useConsent from CookieConsentContext. (2) A react-router-dom <Link to='/privacy'> with text from t.footer.privacyPolicy. In the Quick Links <ul>, add a <li><Link to='/privacy'>{t.footer.privacyPolicy}</Link></li> entry. Import Link from react-router-dom. Keep all existing footer content unchanged.",
+    "Create CHANGELOG.md at workspace root c:\\Users\\negie\\OneDrive\\Desktop\\mywebsite\\portfolio\\CHANGELOG.md listing all new files, all modified files, everything the user must supply (Vercel Analytics ID, real policy text for all TODO placeholders), how to run tests (npm run test), and how to verify cookie consent locally (clear localStorage, reload, see banner; accept; reload, no banner; check localStorage.getItem('cookie_consent_v1'))."
+  ],
+  "acceptance_criteria": [
+    "npm run build exits 0",
+    "On first visit (localStorage cleared), the fixed bottom banner appears with all three buttons",
+    "Clicking 'Accept All' writes cookie_consent_v1 to localStorage with analytics:true and preferences:true",
+    "Clicking 'Reject Non-Essential' writes cookie_consent_v1 with analytics:false and preferences:false",
+    "Banner does not appear on subsequent page loads after a choice is made",
+    "Manage Preferences opens the modal; Save writes the chosen values",
+    "'Cookie Settings' link in footer reopens the preferences modal",
+    "'Privacy Policy' link in Quick Links and footer-bottom navigates to /privacy",
+    "Privacy page renders with Navbar, content sections, and 'Back to Home' link",
+    "ThemeContext does NOT write shelema_theme to localStorage when preferences consent is false",
+    "@vercel/analytics is only dynamically imported after analytics consent is granted",
+    "If preferences consent is withdrawn, shelema_theme and all zt_best_* keys are removed from localStorage",
+    "All interactive elements in banner and modal have aria-labels",
+    "Banner and modal are keyboard-navigable; modal traps focus; Escape closes modal",
+    "All CSS transitions are inside @media (prefers-reduced-motion: no-preference) blocks"
+  ],
+  "verification": [
+    "npm run build (from c:\\Users\\negie\\OneDrive\\Desktop\\mywebsite\\portfolio) — must exit 0",
+    "npx vitest run — all tests pass (no new tests for this FEAT, existing pass)"
+  ],
+  "blocked_reason": null,
+  "findings": "CookieConsentContext exports useConsent (not useCookieConsent — the stub used that name) and CookieConsentProvider. App.jsx was updated to import CookiePreferencesModal and render it alongside CookieBanner so the modal is always mounted and can be opened from the footer on any route. ThemeContext guards localStorage.setItem with a consent check that falls back to reading cookie_consent_v1 directly for the first render cycle before the context initialises. Footer now imports react-router-dom Link and useConsent; footer-bottom reorganised into .footer-bottom-actions group containing Cookie Settings button, Privacy Policy link, and Back to Top button. The Privacy page imports Navbar with a no-op onSearchOpen prop so it renders consistently with the rest of the site. Build exits 0; vitest exits 0 (no tests added for this FEAT as expected)."
+}

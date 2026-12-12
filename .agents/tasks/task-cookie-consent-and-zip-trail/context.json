@@ -1,0 +1,29 @@
+{
+  "project_type": "React 19 + Vite 8 SPA, client-side only, deployed on Vercel",
+  "language": "JavaScript (JSX), no TypeScript",
+  "build_system": "Vite 8 — base is '/' on Vercel, './' elsewhere via VERCEL env var. ESM modules ('type':'module'). No monorepo.",
+  "test_framework": "Vitest — NOT yet installed. Must be added to devDependencies and vite.config.js test block before any tests run.",
+  "build_command": "npm run build",
+  "test_command": "npx vitest run",
+  "verification_instructions": "1. cd to workspace root. 2. npm run build — must exit 0 with no errors. 3. npx vitest run — all tests pass. 4. Manual: open built app, check routes /games/zip-trail and /privacy render, check cookie banner appears on first visit.",
+  "snapshot_or_generated_files": null,
+  "environment_constraints": "Windows PowerShell workspace. No backend. BrowserRouter must wrap App — currently main.jsx has React.StrictMode only. App.jsx is currently a single-page layout with no Routes. react-router-dom v7 is already installed.",
+  "contribution_requirements": "Do NOT modify or delete any existing component, page, or CSS file. Only add new files or extend existing ones with minimal targeted edits. Small reviewable commits.",
+  "key_patterns": "Context providers wrap children in src/context/ (ThemeContext.jsx, LanguageContext.jsx pattern). Components in src/Components/<Name>/<Name>.jsx + .css. Pages in src/Pages/<Name>/<Name>.jsx + .css. Data in src/data/. Translations in src/locales/translations.js (en/om/am keys). CSS uses data-theme on html element. Brand CSS vars: --clr-primary #7C3AED, --clr-deep #4C1D95, --clr-light #C4B5FD, --clr-bg #050816. Framer-motion used for animations (wrap transitions in prefers-reduced-motion media query). searchableItems array in src/data/projects.js drives SearchModal.",
+  "relevant_files": [
+    "src/main.jsx",
+    "src/App.jsx",
+    "src/context/ThemeContext.jsx",
+    "src/context/LanguageContext.jsx",
+    "src/Components/Navbar/Navbar.jsx",
+    "src/Components/Footer/Footer.jsx",
+    "src/Components/Footer/Footer.css",
+    "src/Components/SearchModal/SearchModal.jsx",
+    "src/data/projects.js",
+    "src/locales/translations.js",
+    "src/Pages/Home/Home.jsx",
+    "package.json",
+    "vite.config.js"
+  ],
+  "directory_structure": "src/Components/<Name>/<Name>.jsx+.css — reusable UI. src/Pages/<Name>/<Name>.jsx+.css — full page routes. src/context/ — React contexts. src/data/ — static data. src/locales/ — i18n. src/lib/ — pure utility modules (new, for game logic). src/assets/ — static files. .agents/tasks/ — workflow artifacts (never committed)."
+}

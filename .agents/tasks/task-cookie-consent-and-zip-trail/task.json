@@ -1,0 +1,7 @@
+{
+  "task_id": "task-cookie-consent-and-zip-trail",
+  "task_description": "Add Cookie Consent system (banner, preferences modal, privacy page, conditional analytics) and Zip Trail puzzle game (/games/zip-trail) with full routing integration to existing React 19 Vite portfolio. No rebuilds — extend only.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003"],
+  "blocked_reason": null
+}

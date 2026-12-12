@@ -1,0 +1,28 @@
+{
+  "id": "FEAT-001",
+  "type": "chore",
+  "description": "Bootstrap: install Vitest + @vercel/analytics, add BrowserRouter to main.jsx, add Routes to App.jsx, add new i18n keys to translations.js. This sets up the foundation every other FEAT depends on.",
+  "status": "completed",
+  "steps": [
+    "Install devDependencies in package.json: add 'vitest': '^3.0.0' and '@vitest/ui': '^3.0.0'. Add dependency '@vercel/analytics': '^1.5.0'. Add script 'test': 'vitest run'. Run: npm install from workspace root c:\\Users\\negie\\OneDrive\\Desktop\\mywebsite\\portfolio",
+    "Edit vite.config.js: add test block — import { defineConfig } already there; add test: { environment: 'node', include: ['src/**/*.test.{js,jsx}'] } to the defineConfig object.",
+    "Edit src/main.jsx: import BrowserRouter from react-router-dom, wrap <App /> in <BrowserRouter>. Keep React.StrictMode as-is wrapping BrowserRouter.",
+    "Edit src/App.jsx: import { Routes, Route } from 'react-router-dom'. Import ZipTrail (lazy or direct) from './Pages/Games/ZipTrail/ZipTrail'. Import Privacy from './Pages/Privacy/Privacy'. Import CookieConsentProvider from './context/CookieConsentContext'. Import CookieBanner from './Components/CookieConsent/CookieConsent'. Wrap the existing ThemeProvider>LanguageProvider tree also in CookieConsentProvider (outermost after BrowserRouter). The '/' route renders the existing full portfolio layout (all current imports preserved — Home, About, Skills, Projects, Services, Experience, Contact, Footer, etc.). The '/games/zip-trail' route renders <ZipTrail />. The '/privacy' route renders <Privacy />. Place <CookieBanner /> inside the providers but outside Routes so it shows on every route. Keep isSearchOpen state and SearchModal unchanged.",
+    "Edit src/locales/translations.js: add new keys to en, om, and am blocks. Keys needed: nav.games ('Games'), cookie.acceptAll ('Accept All'), cookie.rejectNonEssential ('Reject Non-Essential'), cookie.managePreferences ('Manage Preferences'), cookie.necessary ('Necessary'), cookie.preferences ('Preferences'), cookie.analytics ('Analytics'), cookie.settingsLink ('Cookie Settings'), cookie.policyLink ('Privacy Policy'), cookie.bannerText (short banner description), privacy.title ('Privacy & Cookie Policy'), privacy.lastUpdated ('Last Updated'), footer.cookieSettings ('Cookie Settings'), footer.privacyPolicy ('Privacy Policy'). Add same keys under om and am with reasonable placeholders (can be same English text with [OM] or [AM] prefix for om/am — user will update later). Do NOT remove or modify any existing key."
+  ],
+  "acceptance_criteria": [
+    "npm run build exits 0 with no errors after these changes",
+    "npx vitest run exits 0 (no tests yet, but runner must load without config errors)",
+    "Visiting / in a browser still renders the full portfolio exactly as before",
+    "Visiting /games/zip-trail and /privacy renders without a blank white crash (component stubs acceptable at this stage)",
+    "BrowserRouter wraps App in main.jsx",
+    "CookieConsentProvider wraps the app in App.jsx",
+    "translations.js contains all new keys without syntax errors"
+  ],
+  "verification": [
+    "npm run build (from c:\\Users\\negie\\OneDrive\\Desktop\\mywebsite\\portfolio) — must exit 0",
+    "npx vitest run — must exit 0 (zero tests, zero failures)"
+  ],
+  "blocked_reason": null,
+  "findings": "passWithNoTests: true added to vite.config.js test block so vitest run exits 0 when no test files exist yet. BrowserRouter lives in main.jsx; CookieConsentProvider is outermost provider in App.jsx wrapping ThemeProvider > LanguageProvider. The '/' route renders the full portfolio layout inline (all original sections preserved). Stub files created: src/context/CookieConsentContext.jsx, src/Components/CookieConsent/CookieConsent.jsx (returns null), src/Pages/Games/ZipTrail/ZipTrail.jsx, src/Pages/Privacy/Privacy.jsx. i18n keys added to en/om/am: nav.games, cookie.*, privacy.*, footer.cookieSettings, footer.privacyPolicy. om and am cookie/privacy keys prefixed [OM]/[AM] as placeholders for the owner to translate."
+}
