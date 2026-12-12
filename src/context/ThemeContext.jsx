@@ -20,7 +20,26 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     document.documentElement.className = theme;
-    localStorage.setItem("shelema_theme", theme);
+    // Only persist theme when preferences consent is granted.
+    // window.__cookiePrefsAllowed is set by CookieConsentContext.
+    // If consent hasn't been decided yet (function absent) we also check the
+    // stored consent record so a returning user with preferences=false doesn't
+    // get their theme saved on first render before the context initialises.
+    const consentAllowed = typeof window.__cookiePrefsAllowed === "function"
+      ? window.__cookiePrefsAllowed()
+      : (() => {
+          try {
+            const raw = localStorage.getItem("cookie_consent_v1");
+            if (!raw) return true; // first visit — no choice yet, allow
+            const parsed = JSON.parse(raw);
+            return parsed?.preferences === true;
+          } catch {
+            return true;
+          }
+        })();
+    if (consentAllowed) {
+      localStorage.setItem("shelema_theme", theme);
+    }
   }, [theme]);
 
   const toggleTheme = () => {

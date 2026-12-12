@@ -16,6 +16,7 @@ import AIAssistant from "./Components/AIAssistant/AIAssistant";
 import ScrollProgress from "./Components/ScrollProgress/ScrollProgress";
 import SearchModal from "./Components/SearchModal/SearchModal";
 import CookieBanner from "./Components/CookieConsent/CookieConsent";
+import CookiePreferencesModal from "./Components/CookieConsent/CookiePreferencesModal";
 import ZipTrail from "./Pages/Games/ZipTrail/ZipTrail";
 import Privacy from "./Pages/Privacy/Privacy";
 
@@ -36,6 +37,7 @@ function App() {
           </a>
 
           <CookieBanner />
+          <CookiePreferencesModal />
 
           <Routes>
             <Route

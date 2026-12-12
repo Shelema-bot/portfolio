@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "./Footer.css";
 import {
   FaGithub,
@@ -12,9 +13,11 @@ import {
   FaArrowUp,
 } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
+import { useConsent } from "../../context/CookieConsentContext";
 
 function Footer() {
   const { t } = useLanguage();
+  const { openPreferences } = useConsent();
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -58,6 +61,9 @@ function Footer() {
             </li>
             <li>
               <a href="#contact">{t.nav.contact}</a>
+            </li>
+            <li>
+              <Link to="/privacy">{t.footer.privacyPolicy || "Privacy Policy"}</Link>
             </li>
           </ul>
         </div>
@@ -177,10 +183,24 @@ function Footer() {
           Built with <span>React 19</span> · <span>Vite</span> · <span>Framer Motion</span> · Deployed on <span>Vercel</span>
         </p>
 
-        <button onClick={scrollToTop} className="back-to-top-btn" title="Back to top">
-          <span>Back to Top</span>
-          <FaArrowUp />
-        </button>
+        <div className="footer-bottom-actions">
+          <button
+            onClick={openPreferences}
+            className="footer-cookie-btn"
+            aria-label="Open cookie preferences settings"
+          >
+            {t.footer.cookieSettings || "Cookie Settings"}
+          </button>
+
+          <Link to="/privacy" className="footer-privacy-link" aria-label="View Privacy and Cookie Policy">
+            {t.footer.privacyPolicy || "Privacy Policy"}
+          </Link>
+
+          <button onClick={scrollToTop} className="back-to-top-btn" title="Back to top">
+            <span>Back to Top</span>
+            <FaArrowUp />
+          </button>
+        </div>
       </div>
     </footer>
   );
