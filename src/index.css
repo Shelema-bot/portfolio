@@ -475,3 +475,23 @@ button {
   color: var(--primary);
   background: var(--bg-card-hover);
 }
+
+/* Skip to main content — screen-reader / keyboard shortcut */
+.skip-to-content {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 9999;
+  padding: 10px 20px;
+  background: var(--primary);
+  color: #080d1a;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-to-content:focus {
+  top: 16px;
+}

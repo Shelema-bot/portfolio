@@ -148,11 +148,20 @@ function Footer() {
             </li>
             <li>
               <a
-                href="https://shelema-bot.github.io/portfolio/"
+                href="https://shelema-ageri-portfolio-versio-1.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                🌐 shelema-bot.github.io
+                🌐 shelema-ageri-portfolio-versio-1.vercel.app
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://bedo-academy-7unk.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                🎓 Bedo Academy
               </a>
             </li>
           </ul>
@@ -162,6 +171,10 @@ function Footer() {
       <div className="footer-bottom">
         <p className="copyright-text">
           © {new Date().getFullYear()} Shelema Ageri. {t.footer.designedBy}.
+        </p>
+
+        <p className="footer-built-with">
+          Built with <span>React 19</span> · <span>Vite</span> · <span>Framer Motion</span> · Deployed on <span>Vercel</span>
         </p>
 
         <button onClick={scrollToTop} className="back-to-top-btn" title="Back to top">

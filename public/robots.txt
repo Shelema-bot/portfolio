@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shelema-ageri-portfolio-versio-1.vercel.app/sitemap.xml

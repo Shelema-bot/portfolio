@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ThemeProvider } from "./context/ThemeContext";
 import { LanguageProvider } from "./context/LanguageContext";
 import Navbar from "./Components/Navbar/Navbar";
@@ -11,15 +12,28 @@ import Contact from "./Pages/Contact/Contact";
 import Footer from "./Components/Footer/Footer";
 import AIAssistant from "./Components/AIAssistant/AIAssistant";
 import ScrollProgress from "./Components/ScrollProgress/ScrollProgress";
+import SearchModal from "./Components/SearchModal/SearchModal";
 
 function App() {
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+
   return (
     <ThemeProvider>
       <LanguageProvider>
+        {/* Skip to main content — accessibility */}
+        <a
+          href="#main-content"
+          className="skip-to-content"
+          tabIndex={0}
+        >
+          Skip to main content
+        </a>
+
         <div className="portfolio-app">
           <ScrollProgress />
-          <Navbar />
-          <main>
+          <Navbar onSearchOpen={() => setIsSearchOpen(true)} />
+
+          <main id="main-content">
             <Home />
             <About />
             <Skills />
@@ -29,8 +43,14 @@ function App() {
             <Experience />
             <Contact />
           </main>
+
           <Footer />
           <AIAssistant />
+
+          <SearchModal
+            isOpen={isSearchOpen}
+            onClose={() => setIsSearchOpen(false)}
+          />
         </div>
       </LanguageProvider>
     </ThemeProvider>

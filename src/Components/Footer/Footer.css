@@ -138,6 +138,15 @@
   gap: 14px;
 }
 
+@media (max-width: 640px) {
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+    align-items: center;
+  }
+}
+
 .copyright-text {
   font-size: 13px;
   color: var(--footer-muted);
@@ -145,6 +154,17 @@
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
+}
+
+.footer-built-with {
+  font-size: 12px;
+  color: var(--footer-muted);
+  text-align: center;
+}
+
+.footer-built-with span {
+  color: var(--primary);
+  font-weight: 600;
 }
 
 .back-to-top-btn {

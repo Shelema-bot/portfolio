@@ -8,13 +8,14 @@ import {
   FaSun,
   FaMoon,
   FaGlobe,
+  FaSearch,
 } from "react-icons/fa";
 import { useTheme } from "../../context/ThemeContext";
 import { useLanguage } from "../../context/LanguageContext";
 import profilePhoto from "../../assets/input_file_0.png";
 import cvPdf from "../../assets/Shelema_Ageri_CV.pdf";
 
-function Navbar() {
+function Navbar({ onSearchOpen }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -61,6 +62,28 @@ function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Global keyboard shortcut: Ctrl+K or "/" opens search
+  useEffect(() => {
+    const handleSearchShortcut = (e) => {
+      // "/" key — skip when focused inside an input/textarea
+      if (
+        e.key === "/" &&
+        !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)
+      ) {
+        e.preventDefault();
+        onSearchOpen?.();
+        return;
+      }
+      // Ctrl+K
+      if (e.key === "k" && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        onSearchOpen?.();
+      }
+    };
+    document.addEventListener("keydown", handleSearchShortcut);
+    return () => document.removeEventListener("keydown", handleSearchShortcut);
+  }, [onSearchOpen]);
 
   // Close dropdowns on outside click
   useEffect(() => {
@@ -218,6 +241,22 @@ function Navbar() {
                   </div>
                 )}
               </div>
+
+              {/* Search Button */}
+              <button
+                className="navbar-search-btn"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setLangDropdownOpen(false);
+                  onSearchOpen?.();
+                }}
+                aria-label="Open search (Ctrl+K)"
+                title="Search (Ctrl+K or /)"
+              >
+                <FaSearch className="search-btn-icon" />
+                <span className="search-btn-label">Search</span>
+                <kbd className="search-btn-kbd">⌘K</kbd>
+              </button>
 
               {/* Desktop CV Download - Hidden on Mobile */}
               <a

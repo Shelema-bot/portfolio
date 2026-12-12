@@ -853,3 +853,64 @@
     font-size: 14px;
   }
 }
+
+/* ============================
+   Search Button in Navbar Top Controls
+   ============================ */
+.navbar-search-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-main);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.navbar-search-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(var(--primary-rgb), 0.08);
+}
+
+.search-btn-icon {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.search-btn-label {
+  display: none;
+}
+
+.search-btn-kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--text-dim);
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .search-btn-label {
+    display: inline;
+  }
+  .search-btn-kbd {
+    display: inline;
+  }
+}
+
+@media (max-width: 360px) {
+  .navbar-search-btn {
+    padding: 6px 10px;
+  }
+}
