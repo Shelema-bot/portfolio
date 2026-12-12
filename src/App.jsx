@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
 import { LanguageProvider } from "./context/LanguageContext";
+import { CookieConsentProvider } from "./context/CookieConsentContext";
 import Navbar from "./Components/Navbar/Navbar";
 import Home from "./Pages/Home/Home";
 import About from "./Pages/About/About";
@@ -13,47 +15,63 @@ import Footer from "./Components/Footer/Footer";
 import AIAssistant from "./Components/AIAssistant/AIAssistant";
 import ScrollProgress from "./Components/ScrollProgress/ScrollProgress";
 import SearchModal from "./Components/SearchModal/SearchModal";
+import CookieBanner from "./Components/CookieConsent/CookieConsent";
+import ZipTrail from "./Pages/Games/ZipTrail/ZipTrail";
+import Privacy from "./Pages/Privacy/Privacy";
 
 function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
-    <ThemeProvider>
-      <LanguageProvider>
-        {/* Skip to main content — accessibility */}
-        <a
-          href="#main-content"
-          className="skip-to-content"
-          tabIndex={0}
-        >
-          Skip to main content
-        </a>
+    <CookieConsentProvider>
+      <ThemeProvider>
+        <LanguageProvider>
+          {/* Skip to main content — accessibility */}
+          <a
+            href="#main-content"
+            className="skip-to-content"
+            tabIndex={0}
+          >
+            Skip to main content
+          </a>
 
-        <div className="portfolio-app">
-          <ScrollProgress />
-          <Navbar onSearchOpen={() => setIsSearchOpen(true)} />
+          <CookieBanner />
 
-          <main id="main-content">
-            <Home />
-            <About />
-            <Skills />
-            <div id="work" className="work-anchor" />
-            <Projects />
-            <Services />
-            <Experience />
-            <Contact />
-          </main>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <div className="portfolio-app">
+                  <ScrollProgress />
+                  <Navbar onSearchOpen={() => setIsSearchOpen(true)} />
 
-          <Footer />
-          <AIAssistant />
+                  <main id="main-content">
+                    <Home />
+                    <About />
+                    <Skills />
+                    <div id="work" className="work-anchor" />
+                    <Projects />
+                    <Services />
+                    <Experience />
+                    <Contact />
+                  </main>
 
-          <SearchModal
-            isOpen={isSearchOpen}
-            onClose={() => setIsSearchOpen(false)}
-          />
-        </div>
-      </LanguageProvider>
-    </ThemeProvider>
+                  <Footer />
+                  <AIAssistant />
+
+                  <SearchModal
+                    isOpen={isSearchOpen}
+                    onClose={() => setIsSearchOpen(false)}
+                  />
+                </div>
+              }
+            />
+            <Route path="/games/zip-trail" element={<ZipTrail />} />
+            <Route path="/privacy" element={<Privacy />} />
+          </Routes>
+        </LanguageProvider>
+      </ThemeProvider>
+    </CookieConsentProvider>
   );
 }
 
