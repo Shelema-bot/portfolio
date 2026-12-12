@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -26,6 +26,20 @@ function Navbar({ onSearchOpen }) {
 
   const { theme, setTheme, currentTheme, themes } = useTheme();
   const { lang, setLang, t } = useLanguage();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
+
+  // On sub-pages, section links navigate to /#section instead of #section
+  const sectionHref = (hash) => (isHome ? hash : `/${hash}`);
+  const handleSectionClick = (hash) => (e) => {
+    setMenuOpen(false);
+    setWorksDropdownOpen(false);
+    if (!isHome) {
+      e.preventDefault();
+      navigate(`/${hash}`);
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -152,11 +166,12 @@ function Navbar({ onSearchOpen }) {
           <div className="navbar-top-container">
             {/* Brand Logo with Rounded Photo Avatar */}
             <a
-              href="#home"
+              href={sectionHref("#home")}
               className="logo"
-              onClick={() => {
+              onClick={(e) => {
                 setMenuOpen(false);
                 setLangDropdownOpen(false);
+                if (!isHome) { e.preventDefault(); navigate("/#home"); }
               }}
             >
               <div className="logo-avatar-frame">
@@ -292,9 +307,9 @@ function Navbar({ onSearchOpen }) {
             <ul className="nav-links">
               <li>
                 <a
-                  href="#home"
-                  className={activeSection === "home" ? "active" : ""}
-                  onClick={() => setMenuOpen(false)}
+                  href={sectionHref("#home")}
+                  className={isHome && activeSection === "home" ? "active" : ""}
+                  onClick={handleSectionClick("#home")}
                 >
                   {t.nav.home}
                 </a>
@@ -302,9 +317,9 @@ function Navbar({ onSearchOpen }) {
 
               <li>
                 <a
-                  href="#about"
-                  className={activeSection === "about" ? "active" : ""}
-                  onClick={() => setMenuOpen(false)}
+                  href={sectionHref("#about")}
+                  className={isHome && activeSection === "about" ? "active" : ""}
+                  onClick={handleSectionClick("#about")}
                 >
                   {t.nav.about}
                 </a>
@@ -312,9 +327,9 @@ function Navbar({ onSearchOpen }) {
 
               <li>
                 <a
-                  href="#skills"
-                  className={activeSection === "skills" ? "active" : ""}
-                  onClick={() => setMenuOpen(false)}
+                  href={sectionHref("#skills")}
+                  className={isHome && activeSection === "skills" ? "active" : ""}
+                  onClick={handleSectionClick("#skills")}
                 >
                   {t.nav.skills}
                 </a>
@@ -351,12 +366,9 @@ function Navbar({ onSearchOpen }) {
                       transition={{ duration: 0.18, ease: "easeOut" }}
                     >
                       <a
-                        href="#projects"
-                        className={`dropdown-option ${activeSection === "projects" ? "active" : ""}`}
-                        onClick={() => {
-                          setWorksDropdownOpen(false);
-                          setMenuOpen(false);
-                        }}
+                        href={sectionHref("#projects")}
+                        className={`dropdown-option ${isHome && activeSection === "projects" ? "active" : ""}`}
+                        onClick={handleSectionClick("#projects")}
                       >
                         <span className="dropdown-item-icon">🚀</span>
                         <div className="dropdown-item-content">
@@ -366,12 +378,9 @@ function Navbar({ onSearchOpen }) {
                       </a>
 
                       <a
-                        href="#services"
-                        className={`dropdown-option ${activeSection === "services" ? "active" : ""}`}
-                        onClick={() => {
-                          setWorksDropdownOpen(false);
-                          setMenuOpen(false);
-                        }}
+                        href={sectionHref("#services")}
+                        className={`dropdown-option ${isHome && activeSection === "services" ? "active" : ""}`}
+                        onClick={handleSectionClick("#services")}
                       >
                         <span className="dropdown-item-icon">🛠️</span>
                         <div className="dropdown-item-content">
@@ -381,12 +390,9 @@ function Navbar({ onSearchOpen }) {
                       </a>
 
                       <a
-                        href="#experience"
-                        className={`dropdown-option ${activeSection === "experience" ? "active" : ""}`}
-                        onClick={() => {
-                          setWorksDropdownOpen(false);
-                          setMenuOpen(false);
-                        }}
+                        href={sectionHref("#experience")}
+                        className={`dropdown-option ${isHome && activeSection === "experience" ? "active" : ""}`}
+                        onClick={handleSectionClick("#experience")}
                       >
                         <span className="dropdown-item-icon">💼</span>
                         <div className="dropdown-item-content">
@@ -402,7 +408,7 @@ function Navbar({ onSearchOpen }) {
               <li>
                 <Link
                   to="/games/zip-trail"
-                  className="nav-route-link"
+                  className={`nav-route-link ${location.pathname === "/games/zip-trail" ? "active" : ""}`}
                   onClick={() => setMenuOpen(false)}
                 >
                   {t.nav.games || "Games"}
@@ -411,9 +417,9 @@ function Navbar({ onSearchOpen }) {
 
               <li>
                 <a
-                  href="#contact"
-                  className={activeSection === "contact" ? "active" : ""}
-                  onClick={() => setMenuOpen(false)}
+                  href={sectionHref("#contact")}
+                  className={isHome && activeSection === "contact" ? "active" : ""}
+                  onClick={handleSectionClick("#contact")}
                 >
                   {t.nav.contact}
                 </a>
