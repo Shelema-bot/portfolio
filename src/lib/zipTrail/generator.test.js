@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { generatePuzzle, getDailySeed } from "./generator.js";
+import { generatePuzzle, getDailySeed, generateSnakePath } from "./generator.js";
 import { validateWin } from "./validator.js";
 
 describe("generatePuzzle", () => {
@@ -50,4 +50,20 @@ describe("generatePuzzle", () => {
       }
     }
   });
+});
+
+it("snake path covers all cells and is fully adjacent (fallback guarantee)", () => {
+  for (const size of [4, 5, 6, 7]) {
+    const path = generateSnakePath(size);
+    expect(path.length).toBe(size * size);
+    // All consecutive pairs adjacent
+    for (let i = 1; i < path.length; i++) {
+      const dr = Math.abs(path[i][0] - path[i - 1][0]);
+      const dc = Math.abs(path[i][1] - path[i - 1][1]);
+      expect(dr + dc).toBe(1);
+    }
+    // All cells unique
+    const keys = new Set(path.map(([r, c]) => `${r},${c}`));
+    expect(keys.size).toBe(size * size);
+  }
 });

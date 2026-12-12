@@ -89,6 +89,15 @@ function snakePath(size) {
 }
 
 /**
+ * generateSnakePath(size) — exported for testing.
+ * Returns the deterministic snake path for a given grid size without any
+ * randomised perturbations. Always identical for the same size.
+ */
+export function generateSnakePath(size) {
+  return snakePath(size);
+}
+
+/**
  * Take the snake path and randomly reverse a few interior segments to
  * increase variety while keeping Hamiltonianness.
  * A "segment" here is a contiguous run of cells that starts and ends at
@@ -117,7 +126,12 @@ function perturbSnakePath(path, rand) {
       if (!isAdj(seg[i], seg[i + 1])) { internalOk = false; break; }
     }
     if (prevOk && nextOk && internalOk) {
+      const original = p.slice(lo, hi + 1);
       p.splice(lo, hi - lo + 1, ...seg);
+      if (!isValidHamiltonianPath(p)) {
+        // Roll back: restore original segment
+        p.splice(lo, hi - lo + 1, ...original);
+      }
     }
   }
   return p;
@@ -125,6 +139,15 @@ function perturbSnakePath(path, rand) {
 
 function isAdj([r1, c1], [r2, c2]) {
   return Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1;
+}
+
+function isValidHamiltonianPath(path) {
+  for (let i = 1; i < path.length; i++) {
+    const dr = Math.abs(path[i][0] - path[i - 1][0]);
+    const dc = Math.abs(path[i][1] - path[i - 1][1]);
+    if (dr + dc !== 1) return false;
+  }
+  return true;
 }
 
 // ─── Checkpoint placement ─────────────────────────────────────────────────────

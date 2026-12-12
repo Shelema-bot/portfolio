@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { generatePuzzle, getDailySeed, getRandomSeed } from "../../../lib/zipTrail/generator.js";
-import { validateWin, validatePartial } from "../../../lib/zipTrail/validator.js";
+import { validateWin } from "../../../lib/zipTrail/validator.js";
 import { useConsent } from "../../../context/CookieConsentContext.jsx";
 import "./ZipTrailGame.css";
 
@@ -83,6 +83,10 @@ export default function ZipTrailGame() {
   const isDraggingRef = useRef(false);
   const gridRef = useRef(null);
 
+  // Focus refs
+  const gameBoardRef = useRef(null);
+  const winDialogRef = useRef(null);
+
   // Best times
   const [bestTimes, setBestTimes] = useState({});
 
@@ -149,67 +153,7 @@ export default function ZipTrailGame() {
     };
   }, []);
 
-  // ── Path extension logic ──
-  const extendPath = useCallback(
-    (r, c) => {
-      if (!puzzle || gameStatus === "won") return;
-
-      setPlayerPath((prev) => {
-        // Start from checkpoint 1
-        const cp1 = puzzle.checkpoints[0];
-        if (prev.length === 0) {
-          if (r !== cp1.row || c !== cp1.col) return prev;
-          startTimer();
-          setGameStatus("playing");
-          return [[r, c]];
-        }
-
-        const last = prev[prev.length - 1];
-
-        // Trim: if cell is already in path (not last), backtrack to that cell
-        const existingIdx = prev.findIndex(([pr, pc]) => pr === r && pc === c);
-        if (existingIdx !== -1 && existingIdx < prev.length - 1) {
-          return prev.slice(0, existingIdx + 1);
-        }
-
-        // Can't re-add the last cell
-        if (last[0] === r && last[1] === c) return prev;
-
-        // Must be adjacent
-        if (!isAdjacent(last, [r, c])) {
-          setInvalidFlash([r, c]);
-          setTimeout(() => setInvalidFlash(null), 300);
-          return prev;
-        }
-
-        const newPath = [...prev, [r, c]];
-
-        // Win check
-        if (newPath.length === puzzle.size * puzzle.size) {
-          if (validateWin(newPath, puzzle.grid, puzzle.size)) {
-            stopTimer();
-            setGameStatus("won");
-
-            // Save best time
-            const finalTime = timerMs + 100; // approx
-            if (consent?.preferences === true) {
-              const key = `zt_best_${puzzle.size}`;
-              const existing = localStorage.getItem(key);
-              if (!existing || finalTime < parseInt(existing, 10)) {
-                localStorage.setItem(key, String(finalTime));
-                setBestTimes((bt) => ({ ...bt, [puzzle.size]: finalTime }));
-              }
-            }
-          }
-        }
-
-        return newPath;
-      });
-    },
-    [puzzle, gameStatus, startTimer, stopTimer, timerMs, consent]
-  );
-
-  // After win check inside extendPath we need current timerMs, so read it via ref
+  // After win check inside extendPathSafe we need current timerMs, so read it via ref
   const timerMsRef = useRef(timerMs);
   useEffect(() => {
     timerMsRef.current = timerMs;
@@ -445,6 +389,34 @@ export default function ZipTrailGame() {
     newPuzzle(null, null, d);
   };
 
+  // ── Win dialog focus trap ──
+  useEffect(() => {
+    if (gameStatus === "won" && winDialogRef.current) {
+      const firstBtn = winDialogRef.current.querySelector("button, [href], [tabindex]:not([tabindex='-1'])");
+      if (firstBtn) firstBtn.focus();
+    }
+  }, [gameStatus]);
+
+  const handleWinKeyDown = (e) => {
+    if (e.key !== "Tab") return;
+    const focusable = winDialogRef.current?.querySelectorAll("button, [href], [tabindex]:not([tabindex='-1'])");
+    if (!focusable || focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+    } else {
+      if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  };
+
+  // ── Auto-focus game board on new puzzle ──
+  useEffect(() => {
+    if (puzzle) {
+      gameBoardRef.current?.focus();
+    }
+  }, [puzzle]);
+
   // ── Share ──
   const handleShare = () => {
     if (!puzzle) return;
@@ -473,7 +445,7 @@ export default function ZipTrailGame() {
   const lastCp = checkpoints[checkpoints.length - 1];
 
   return (
-    <div className="zt-game" onKeyDown={handleKeyDown} tabIndex={-1} aria-label="Zip Trail game area">
+    <div className="zt-game" ref={gameBoardRef} onKeyDown={handleKeyDown} tabIndex={-1} aria-label="Zip Trail game area">
       {/* ── Status bar ── */}
       <div className="zt-statusbar" aria-live="polite" aria-atomic="true">
         <div className="zt-timer" aria-label={`Timer: ${formatTime(timerMs)}`}>
@@ -636,8 +608,9 @@ export default function ZipTrailGame() {
           role="dialog"
           aria-modal="true"
           aria-label="Puzzle solved"
+          onKeyDown={handleWinKeyDown}
         >
-          <div className="zt-win-card">
+          <div className="zt-win-card" ref={winDialogRef}>
             <div className="zt-win-emoji" aria-hidden="true">🎉</div>
             <h2 className="zt-win-title">Puzzle Solved!</h2>
             <p className="zt-win-time" aria-label={`Your time: ${formatTime(timerMs)}`}>
