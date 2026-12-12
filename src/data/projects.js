@@ -151,4 +151,16 @@ export const searchableItems = [
     liveUrl: null,
     repoUrl: null,
   },
+  {
+    id: "zip-trail-game",
+    title: "Zip Trail — Puzzle Game",
+    description:
+      "An original path-drawing puzzle game. Fill every cell by connecting numbered checkpoints in order.",
+    tags: ["game", "puzzle", "zip trail", "interactive"],
+    type: "page",
+    category: null,
+    href: "/games/zip-trail",
+    liveUrl: null,
+    repoUrl: null,
+  },
 ];

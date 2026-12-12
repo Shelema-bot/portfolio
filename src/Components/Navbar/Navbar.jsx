@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -396,6 +397,16 @@ function Navbar({ onSearchOpen }) {
                     </motion.div>
                   )}
                 </AnimatePresence>
+              </li>
+
+              <li>
+                <Link
+                  to="/games/zip-trail"
+                  className="nav-route-link"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {t.nav.games || "Games"}
+                </Link>
               </li>
 
               <li>

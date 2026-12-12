@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import "./SearchModal.css";
 import { searchableItems } from "../../data/projects";
 import { FaSearch, FaTimes, FaExternalLinkAlt, FaGithub, FaArrowRight } from "react-icons/fa";
@@ -46,6 +47,7 @@ function SearchModal({ isOpen, onClose }) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef(null);
   const listRef = useRef(null);
+  const navigate = useNavigate();
 
   // Read ?q= from URL on open
   useEffect(() => {
@@ -129,6 +131,9 @@ function SearchModal({ isOpen, onClose }) {
             setTimeout(() => {
               document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
             }, 150);
+          } else if (href.startsWith("/")) {
+            navigate(href);
+            onClose();
           } else {
             window.open(href, "_blank", "noopener,noreferrer");
           }
@@ -160,6 +165,9 @@ function SearchModal({ isOpen, onClose }) {
       setTimeout(() => {
         document.querySelector(item.href)?.scrollIntoView({ behavior: "smooth" });
       }, 150);
+    } else if (item.href.startsWith("/")) {
+      navigate(item.href);
+      onClose();
     } else {
       window.open(item.href, "_blank", "noopener,noreferrer");
     }
