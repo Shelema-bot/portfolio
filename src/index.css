@@ -1,8 +1,40 @@
 /* Google Fonts loaded via index.html */
 
 :root {
-  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  /* ── Font families ── */
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Legacy alias kept so any component still using --font-main doesn't break */
+  --font-main: var(--font-body);
+
+  /* ── Type scale (fluid via clamp) ── */
+  --text-h1:     clamp(40px, 6vw,   64px);   /* Hero H1       Space Grotesk 700 */
+  --text-h2:     clamp(26px, 3.6vw, 40px);   /* Section H2    Space Grotesk 600 */
+  --text-h3:     clamp(20px, 2.4vw, 28px);   /* Card H3       Space Grotesk 600 */
+  --text-h4:     clamp(17px, 1.8vw, 22px);   /* Sub-head H4   Space Grotesk 600 */
+  --text-body:   16px;                        /* Body          Inter 400         */
+  --text-sm:     14px;                        /* Small         Inter 400         */
+  --text-xs:     12px;                        /* Micro / badge Inter 400         */
+  --text-nav:    15px;                        /* Nav links     Inter 500         */
+  --text-btn:    14px;                        /* Buttons       Inter 600         */
+  --text-code:   14px;                        /* Code blocks   JetBrains Mono    */
+  --text-badge:  12px;                        /* Tech badges   JetBrains Mono 500*/
+
+  /* ── Line-heights ── */
+  --lh-heading: 1.15;
+  --lh-body:    1.7;
+  --lh-tight:   1.35;
+  --lh-code:    1.6;
+
+  /* ── Letter-spacing ── */
+  --ls-heading: -0.025em;
+  --ls-h3:      -0.015em;
+  --ls-body:     0em;
+  --ls-nav:      0.01em;
+  --ls-badge:    0.04em;
+  --ls-code:     0em;
 
   /* Default Dark Mode */
   --bg-body: #0b1120;
@@ -249,16 +281,118 @@ html {
 }
 
 body {
-  font-family: var(--font-main);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
   background-color: var(--bg-body);
   background-image: 
     radial-gradient(at 10% 10%, rgba(var(--primary-rgb), 0.05) 0px, transparent 40%),
     radial-gradient(at 90% 90%, rgba(59, 130, 246, 0.04) 0px, transparent 40%);
   color: var(--text-main);
-  line-height: 1.6;
+  line-height: var(--lh-body);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Global heading hierarchy ── */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--ls-heading);
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  font-weight: 700;
+  letter-spacing: var(--ls-heading);
+}
+
+h2 {
+  font-size: var(--text-h2);
+  letter-spacing: var(--ls-heading);
+  line-height: 1.2;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  letter-spacing: var(--ls-h3);
+  line-height: var(--lh-tight);
+}
+
+h4 {
+  font-size: var(--text-h4);
+  letter-spacing: var(--ls-h3);
+  line-height: var(--lh-tight);
+}
+
+h5, h6 {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  color: var(--text-sub);
+}
+
+p {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  color: var(--text-sub);
+}
+
+/* ── Code and monospace ── */
+code, pre, kbd, samp,
+[class*="code-"],
+[class*="-code"],
+[class*="mono"] {
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--lh-code);
+  letter-spacing: var(--ls-code);
+}
+
+/* ── Navigation ── */
+nav, nav a, nav button,
+.nav-links a,
+.nav-links button,
+.nav-route-link {
+  font-family: var(--font-body);
+  font-size: var(--text-nav);
+  font-weight: 500;
+  letter-spacing: var(--ls-nav);
+}
+
+/* ── Buttons ── */
+button,
+.btn,
+[role="button"] {
+  font-family: var(--font-body);
+  font-size: var(--text-btn);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ── Tech/skill badges (JetBrains Mono) ── */
+.tech-badge,
+.skill-badge,
+.tag,
+[class*="-tag"],
+[class*="tag-"],
+[class*="-badge"]:not(.section-badge):not(.status-badge):not(.project-badge) {
+  font-family: var(--font-mono);
+  font-size: var(--text-badge);
+  font-weight: 500;
+  letter-spacing: var(--ls-badge);
+}
+
+/* ── Section badge (keep Inter, it's a UI label) ── */
+.section-badge,
+.status-badge,
+.project-badge {
+  font-family: var(--font-body);
 }
 
 [data-theme="light"] body {
@@ -379,9 +513,10 @@ button {
 }
 
 .section-title {
-  font-size: clamp(30px, 4.5vw, 42px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: var(--ls-heading);
   color: var(--text-main);
   margin-bottom: 14px;
   line-height: 1.2;
@@ -399,9 +534,10 @@ button {
 }
 
 .section-desc {
-  font-size: 16px;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
   color: var(--text-muted);
-  line-height: 1.7;
+  line-height: var(--lh-body);
 }
 
 /* Glassmorphism Card Style */
@@ -428,8 +564,10 @@ button {
   justify-content: center;
   gap: 8px;
   padding: 12px 24px;
-  font-size: 14px;
+  font-family: var(--font-body);
+  font-size: var(--text-btn);
   font-weight: 600;
+  letter-spacing: 0.01em;
   border-radius: var(--radius-md);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;

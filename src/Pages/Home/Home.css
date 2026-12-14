@@ -47,9 +47,10 @@
 }
 
 .home-name {
-  font-size: clamp(36px, 5.2vw, 56px);
-  font-weight: 800;
-  line-height: 1.12;
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 5.5vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
   letter-spacing: -0.03em;
   color: var(--text-main);
   margin-bottom: 10px;
@@ -63,8 +64,9 @@
 }
 
 .home-title-role {
+  font-family: var(--font-heading);
   font-size: clamp(20px, 2.6vw, 28px);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--primary);
   margin-bottom: 0;
   letter-spacing: -0.01em;
