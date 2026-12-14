@@ -22,7 +22,13 @@ const projectSchema = z.object({
   githubUrl: z.string().optional(),
   featured: z.boolean().optional(),
   order: z.number().optional(),
-  category: z.string().optional()
+  category: z.string().optional(),
+  tagline: z.string().optional(),
+  highlights: z.array(z.string()).optional(),
+  features: z.array(z.string()).optional(),
+  videoUrl: z.string().optional(),
+  status: z.enum(['live', 'wip', 'archived']).optional(),
+  telegramUrl: z.string().optional()
 });
 
 const projectUpdateSchema = projectSchema.partial();

@@ -49,11 +49,114 @@ async function seed() {
 
   // Projects
   const projects = [
-    { title: 'Bedo Academy', slug: 'bedo-academy', description: 'A comprehensive learning management system with web, mobile, and desktop apps. Features course management, student tracking, and admin dashboard.', techStack: ['React', 'Node.js', 'MongoDB', 'React Native', 'Electron'], imageUrl: '', liveUrl: 'https://bedo-academy-7unk.vercel.app/', githubUrl: 'https://github.com/Shelema-bot', featured: true, order: 1, category: 'Full-Stack' },
-    { title: 'TechStore', slug: 'techstore', description: 'Full-featured e-commerce platform with product management, cart, checkout, and payment integration.', techStack: ['React', 'Node.js', 'MongoDB', 'Chapa'], imageUrl: '', liveUrl: '', githubUrl: 'https://github.com/Shelema-bot', featured: true, order: 2, category: 'Full-Stack' },
-    { title: 'Smart Telegram Bot', slug: 'smart-telegram-bot', description: 'AI-powered Telegram bot for automated responses, media handling, and user interaction management.', techStack: ['Python', 'Telegram API', 'OpenAI'], imageUrl: '', liveUrl: '', githubUrl: 'https://github.com/Shelema-bot', featured: true, order: 3, category: 'AI/Bot' },
-    { title: 'TaskFlow', slug: 'taskflow', description: 'Project management tool with drag-and-drop kanban board, team collaboration, and real-time updates.', techStack: ['React', 'Node.js', 'Socket.io', 'MongoDB'], imageUrl: '', liveUrl: '', githubUrl: 'https://github.com/Shelema-bot', featured: false, order: 4, category: 'Full-Stack' },
-    { title: 'Chapa Payment Service', slug: 'chapa-payment-service', description: 'Payment gateway integration service for Ethiopian businesses using the Chapa payment API.', techStack: ['Node.js', 'Express', 'Chapa API'], imageUrl: '', liveUrl: '', githubUrl: 'https://github.com/Shelema-bot', featured: false, order: 5, category: 'Backend' }
+    {
+      title: 'Bedo Academy',
+      slug: 'bedo-academy',
+      description: 'A comprehensive learning management system with web, mobile, and desktop apps. Features course management, student tracking, and admin dashboard.',
+      techStack: ['React', 'Node.js', 'MongoDB', 'React Native', 'Electron'],
+      imageUrl: '',
+      liveUrl: 'https://bedo-academy-7unk.vercel.app/',
+      githubUrl: 'https://github.com/Shelema-bot',
+      featured: true,
+      order: 1,
+      category: 'Full-Stack',
+      tagline: 'A full-stack LMS powering web, mobile, and desktop learning experiences.',
+      highlights: ['500+ students enrolled', '3 platforms (web, mobile, desktop)', 'Real-time progress tracking'],
+      features: [
+        'Course creation and management with rich-text editor',
+        'Student enrollment, progress tracking, and certificates',
+        'Admin dashboard with analytics and reports',
+        'Cross-platform: React web, React Native mobile, Electron desktop',
+        'Secure authentication with role-based access control'
+      ],
+      status: 'live'
+    },
+    {
+      title: 'TechStore',
+      slug: 'techstore',
+      description: 'Full-featured e-commerce platform with product management, cart, checkout, and payment integration.',
+      techStack: ['React', 'Node.js', 'MongoDB', 'Chapa'],
+      imageUrl: '',
+      liveUrl: '',
+      githubUrl: 'https://github.com/Shelema-bot',
+      featured: true,
+      order: 2,
+      category: 'Full-Stack',
+      tagline: 'A complete e-commerce solution with integrated Ethiopian payment support.',
+      highlights: ['Chapa payment integration', 'Real-time inventory management', 'Admin & customer portals'],
+      features: [
+        'Product catalog with categories, filters, and search',
+        'Shopping cart and wishlist with persistent state',
+        'Chapa payment gateway for Ethiopian transactions',
+        'Order management and tracking for admins and customers',
+        'Responsive design optimized for mobile shoppers'
+      ],
+      status: 'live'
+    },
+    {
+      title: 'Smart Telegram Bot',
+      slug: 'smart-telegram-bot',
+      description: 'AI-powered Telegram bot for automated responses, media handling, and user interaction management.',
+      techStack: ['Python', 'Telegram API', 'OpenAI'],
+      imageUrl: '',
+      liveUrl: '',
+      githubUrl: 'https://github.com/Shelema-bot',
+      featured: true,
+      order: 3,
+      category: 'AI/Bot',
+      tagline: 'An intelligent Telegram bot that automates conversations with AI-powered responses.',
+      highlights: ['OpenAI GPT integration', 'Media download & processing', '24/7 automated support'],
+      features: [
+        'Natural language understanding via OpenAI GPT',
+        'Automated replies, FAQs, and command handling',
+        'Media downloading (YouTube, Instagram, TikTok)',
+        'User session management and conversation history',
+        'Admin broadcast and analytics dashboard'
+      ],
+      telegramUrl: 'https://t.me/ShelemaSmartBot',
+      status: 'live'
+    },
+    {
+      title: 'TaskFlow',
+      slug: 'taskflow',
+      description: 'Project management tool with drag-and-drop kanban board, team collaboration, and real-time updates.',
+      techStack: ['React', 'Node.js', 'Socket.io', 'MongoDB'],
+      imageUrl: '',
+      liveUrl: '',
+      githubUrl: 'https://github.com/Shelema-bot',
+      featured: false,
+      order: 4,
+      category: 'Full-Stack',
+      tagline: 'Real-time project management with kanban boards and team collaboration.',
+      highlights: ['Drag-and-drop kanban', 'Real-time Socket.io updates', 'Multi-workspace support'],
+      features: [
+        'Drag-and-drop kanban board with customizable columns',
+        'Real-time collaboration via Socket.io',
+        'Task assignments, due dates, and priority labels'
+      ],
+      status: 'wip'
+    },
+    {
+      title: 'Chapa Payment Service',
+      slug: 'chapa-payment-service',
+      description: 'Payment gateway integration service for Ethiopian businesses using the Chapa payment API.',
+      techStack: ['Node.js', 'Express', 'Chapa API'],
+      imageUrl: '',
+      liveUrl: '',
+      githubUrl: 'https://github.com/Shelema-bot',
+      featured: false,
+      order: 5,
+      category: 'Backend',
+      tagline: 'A reusable backend service for seamless Chapa payment gateway integration.',
+      highlights: ['Plug-and-play Express middleware', 'Webhook verification', 'Multi-currency support'],
+      features: [
+        'Initialize and verify Chapa transactions via REST API',
+        'Webhook handler with signature verification',
+        'Reusable Express middleware for any Node.js project',
+        'Detailed transaction logging and error reporting'
+      ],
+      status: 'live'
+    }
   ];
   for (const p of projects) {
     const exists = await Project.findOne({ slug: p.slug });
