@@ -20,7 +20,11 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(cookieParser());
-app.use(mongoSanitize());
+// Sanitize request body only (express-mongo-sanitize 2.x conflicts with Express 5 req.query getter)
+app.use((req, res, next) => {
+  if (req.body) mongoSanitize.sanitize(req.body);
+  next();
+});
 
 // Routes
 app.use('/api/auth', authRoutes);
