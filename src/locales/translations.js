@@ -185,6 +185,12 @@ export const translations = {
       keyFeatures: "Core Capabilities & Features",
       architecture: "Architecture & Stack",
       videoSectionTitle: "Walkthrough Demo Highlights",
+      bedo: {
+        title: "Bedo Academy",
+        badge: "EdTech Platform",
+        tagline: "Cross-Platform EdTech for Ethiopian Students — Web, Desktop & Mobile",
+        description: "Full-scale EdTech platform delivering live interactive whiteboard classes to Ethiopian students across all grades (1–12) and university Computer Science. Built as a web app, Windows desktop app, and Android/iOS mobile app. Features real-time live whiteboard teaching, recorded lessons, Ministry of Education-aligned curriculum, low-data mode engineered for Ethiopian infrastructure, student progress tracking, quizzes, and assignments.",
+      },
       project1: {
         title: "OICT_TechStore E-Commerce Platform",
         badge: "Full-Stack MERN Project",

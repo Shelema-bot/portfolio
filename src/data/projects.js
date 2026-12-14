@@ -8,14 +8,24 @@ export const projects = [
   {
     id: "bedo-academy",
     title: "Bedo Academy",
+    badge: "EdTech Platform",
+    tagline: "Cross-Platform EdTech for Ethiopian Students — Web, Desktop & Mobile",
     description:
-      "EdTech platform making quality learning resources accessible to Ethiopian students from Grade 1 through university.",
-    tags: ["education", "edtech", "react", "fullstack", "vercel"],
-    tech: ["React", "Node.js", "Tailwind CSS", "Vercel"],
+      "Full-scale EdTech platform delivering live interactive whiteboard classes to Ethiopian students across all grades (1–12) and university Computer Science. Built as a web app, Windows desktop app, and Android/iOS mobile app. Features real-time live whiteboard teaching, recorded lessons, Ministry of Education-aligned curriculum, low-data mode engineered for Ethiopian infrastructure, student progress tracking, quizzes, assignments, and a full admin dashboard for teacher and content management.",
+    tags: ["education", "edtech", "react", "fullstack", "vercel", "cross-platform", "mobile", "desktop", "whiteboard", "ethiopia"],
+    tech: ["React", "Node.js", "Express.js", "MongoDB", "React Native", "Electron", "Tailwind CSS", "WebSockets", "JWT", "Vercel"],
     category: "EdTech",
     liveUrl: "https://bedo-academy-7unk.vercel.app/",
     repoUrl: "https://github.com/Shelema-bot",
-    screenshot: null,
+    screenshot: null, // TODO: replace with bedo_academy_preview import once image is added
+    features: [
+      "Live interactive whiteboard classes with real-time teacher-student interaction",
+      "Full Ethiopian Ministry of Education curriculum — Grades 1–12 + University CS",
+      "Cross-platform: Web browser, Windows desktop app, and Android/iOS mobile app",
+      "Low-data mode and offline downloads engineered for Ethiopian internet infrastructure",
+      "Student dashboard with progress tracking, quiz scores, attendance, and exam readiness",
+      "Admin dashboard for teacher management, batch scheduling, and content upload",
+    ],
   },
   {
     id: "tech-electronics",

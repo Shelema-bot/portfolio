@@ -26,6 +26,9 @@ import { useLanguage } from "../../context/LanguageContext";
 import techstorePreview from "../../assets/techstore_preview.jpg";
 import telegramBotPreview from "../../assets/telegram_bot_preview.png";
 
+// Bedo Academy — live site used as preview source until a local screenshot is added
+const bedoAcademyPreview = "https://bedo-academy-7unk.vercel.app/og-image.png";
+
 function Projects({ hideHeader = false }) {
   const [filter, setFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
@@ -42,6 +45,40 @@ function Projects({ hideHeader = false }) {
   const { t } = useLanguage();
 
   const projects = [
+    {
+      id: "bedo-academy",
+      title: t.projects.bedo?.title || "Bedo Academy",
+      category: "fullstack",
+      featured: true,
+      image: bedoAcademyPreview,
+      label: t.projects.bedo?.badge || "EdTech Platform",
+      tagline: t.projects.bedo?.tagline || "Cross-Platform EdTech for Ethiopian Students — Web, Desktop & Mobile",
+      description: t.projects.bedo?.description || "Full-scale EdTech platform delivering live interactive whiteboard classes to Ethiopian students across all grades (1–12) and university Computer Science. Built as a web app, Windows desktop app, and Android/iOS mobile app.",
+      hasVideo: false,
+      technologies: [
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "React Native",
+        "Electron",
+        "Tailwind CSS",
+        "WebSockets",
+        "JWT",
+        "Vercel",
+      ],
+      features: [
+        { icon: <FaPlay />, text: "Live interactive whiteboard classes with real-time teacher-student interaction" },
+        { icon: <FaCheckCircle />, text: "Full Ethiopian Ministry of Education curriculum — Grades 1–12 + University CS" },
+        { icon: <FaUserShield />, text: "Cross-platform: Web browser, Windows desktop app, and Android/iOS mobile app" },
+        { icon: <FaTasks />, text: "Student dashboard with progress tracking, quiz scores, attendance, and exam readiness" },
+        { icon: <FaKey />, text: "Low-data mode and offline downloads engineered for Ethiopian internet infrastructure" },
+      ],
+      githubUrl: "https://github.com/Shelema-bot",
+      liveUrl: "https://bedo-academy-7unk.vercel.app/",
+      liveBtnLabel: t.projects.viewLive,
+      isTelegram: false,
+    },
     {
       id: "oict-store",
       title: t.projects.project1.title,
