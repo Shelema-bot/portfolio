@@ -3,6 +3,7 @@
 
 import techstorePreview from "../assets/techstore_preview.jpg";
 import telegramBotPreview from "../assets/telegram_bot_preview.png";
+import bedoAcademyPreview from "../assets/bedo_academy_preview.png";
 
 export const projects = [
   {
@@ -17,7 +18,7 @@ export const projects = [
     category: "EdTech",
     liveUrl: "https://bedo-academy-7unk.vercel.app/",
     repoUrl: "https://github.com/Shelema-bot",
-    screenshot: null, // TODO: replace with bedo_academy_preview import once image is added
+    screenshot: bedoAcademyPreview,
     features: [
       "Live interactive whiteboard classes with real-time teacher-student interaction",
       "Full Ethiopian Ministry of Education curriculum — Grades 1–12 + University CS",

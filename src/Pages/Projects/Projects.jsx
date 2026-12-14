@@ -25,9 +25,9 @@ import {
 import { useLanguage } from "../../context/LanguageContext";
 import techstorePreview from "../../assets/techstore_preview.jpg";
 import telegramBotPreview from "../../assets/telegram_bot_preview.png";
-
-// Bedo Academy — live site used as preview source until a local screenshot is added
-const bedoAcademyPreview = "https://bedo-academy-7unk.vercel.app/og-image.png";
+import bedoAcademyPreview from "../../assets/bedo_academy_preview.png";
+import useFetch from "../../hooks/useApi";
+import { SkeletonCard } from "../../Components/Skeleton";
 
 function Projects({ hideHeader = false }) {
   const [filter, setFilter] = useState("all");
@@ -44,7 +44,9 @@ function Projects({ hideHeader = false }) {
 
   const { t } = useLanguage();
 
-  const projects = [
+  const { data: apiProjects, loading: projectsLoading, error: projectsError } = useFetch('/projects');
+
+  const hardcodedProjects = [
     {
       id: "bedo-academy",
       title: t.projects.bedo?.title || "Bedo Academy",
@@ -188,6 +190,23 @@ function Projects({ hideHeader = false }) {
     },
   ];
 
+  // Merge API data into hardcoded projects when available (text fields only;
+  // JSX icons and local asset images are kept from the hardcoded array).
+  const projects = (apiProjects && !projectsError && Array.isArray(apiProjects))
+    ? hardcodedProjects.map((local) => {
+        const remote = apiProjects.find((r) => r.id === local.id || r.slug === local.id);
+        if (!remote) return local;
+        return {
+          ...local,
+          title: remote.title || local.title,
+          tagline: remote.tagline || local.tagline,
+          description: remote.description || local.description,
+          liveUrl: remote.liveUrl || local.liveUrl,
+          githubUrl: remote.githubUrl || local.githubUrl,
+        };
+      })
+    : hardcodedProjects;
+
   const filterTabs = [
     { id: "all", label: t.projects.filterAll },
     { id: "fullstack", label: t.projects.filterFullstack },
@@ -308,6 +327,14 @@ function Projects({ hideHeader = false }) {
 
       {/* Projects Slideshow Showcase with Interactive Side Controls */}
       <div className="projects-container">
+        {projectsLoading && !projectsError && (
+          <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1.5rem', padding: '1rem 0'}}>
+            <SkeletonCard />
+            <SkeletonCard />
+            <SkeletonCard />
+          </div>
+        )}
+        {(!projectsLoading || projectsError) && (
         <div
           className="slideshow-stage"
           onMouseEnter={() => setIsHovered(true)}
@@ -561,6 +588,7 @@ export function TaskBoard({ boardId }) {
             </button>
           )}
         </div>
+        )}
       </div>
 
       {/* Interactive Slideshow Controls Panel */}

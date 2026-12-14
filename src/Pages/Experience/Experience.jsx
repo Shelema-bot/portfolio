@@ -10,10 +10,25 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
+import useFetch from "../../hooks/useApi";
+import { SkeletonList } from "../../Components/Skeleton";
 
 function Experience() {
   const [activeTab, setActiveTab] = useState("all");
   const { t } = useLanguage();
+
+  const { data: apiExp, loading: expLoading, error: expError } = useFetch('/experience');
+
+  // Build data from API if available, otherwise fall back to translations
+  const workItems = (apiExp && !expError && Array.isArray(apiExp?.work))
+    ? apiExp.work
+    : t.experience.workItems;
+  const educationItems = (apiExp && !expError && Array.isArray(apiExp?.education))
+    ? apiExp.education
+    : t.experience.educationItems;
+  const awardsItems = (apiExp && !expError && Array.isArray(apiExp?.awards))
+    ? apiExp.awards
+    : t.experience.awardsItems;
 
   return (
     <section className="experience" id="experience">
@@ -57,9 +72,10 @@ function Experience() {
       </div>
 
       <div className="experience-content-grid">
+        {expLoading && !expError && <SkeletonList count={4} />}
         <AnimatePresence mode="wait">
           {/* Work Experience */}
-          {(activeTab === "all" || activeTab === "work") && (
+          {(!expLoading || expError) && (activeTab === "all" || activeTab === "work") && (
             <motion.div
               key="work-section"
               className="timeline-group"

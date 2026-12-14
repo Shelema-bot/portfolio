@@ -14,9 +14,11 @@ import {
 import { useLanguage } from "../../context/LanguageContext";
 import profilePhoto from "../../assets/input_file_0.png";
 import cvPdf from "../../assets/Shelema_Ageri_CV.pdf";
+import { useFetch } from '../../hooks/useApi';
 
 function Home() {
   const { lang, t } = useLanguage();
+  const { data: profile } = useFetch('/profile');
 
   const roles = t.hero.roles || [
     "Full-Stack MERN Developer",
@@ -98,7 +100,7 @@ function Home() {
             <span>{t.hero.status}</span>
           </div>
 
-          <h1 className="home-name">{t.hero.name}</h1>
+          <h1 className="home-name">{profile?.name || t.hero.name}</h1>
 
           <div className="home-role-container">
             <h2 className="home-title-role">
@@ -186,7 +188,7 @@ function Home() {
             </a>
 
             <span className="contact-pill location-pill">
-              <FaMapMarkerAlt /> {t.hero.location}
+              <FaMapMarkerAlt /> {profile?.location || t.hero.location}
             </span>
           </div>
         </motion.div>
@@ -213,7 +215,7 @@ function Home() {
               </div>
             </div>
             <div className="portrait-caption">
-              <span className="caption-name">{t.hero.name}</span>
+              <span className="caption-name">{profile?.name || t.hero.name}</span>
               <span className="caption-role">Full Stack MERN Developer</span>
             </div>
           </motion.div>

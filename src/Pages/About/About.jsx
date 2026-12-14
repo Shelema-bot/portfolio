@@ -8,9 +8,11 @@ import {
   FaCheckCircle,
 } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
+import { useFetch } from '../../hooks/useApi';
 
 function About() {
   const { t } = useLanguage();
+  const { data: profile } = useFetch('/profile');
 
   const cardIcons = [
     <FaGraduationCap key="grad" />,
@@ -42,11 +44,11 @@ function About() {
           transition={{ duration: 0.55 }}
         >
           <div className="story-header">
-            <h3>Shelema Ageri</h3>
+            <h3>{profile?.name || "Shelema Ageri"}</h3>
             <span className="story-tag">{t.about.storyTitle}</span>
           </div>
 
-          <p className="story-paragraph">{t.about.p1}</p>
+          <p className="story-paragraph">{profile?.bio || t.about.p1}</p>
           <p className="story-paragraph">{t.about.p2}</p>
           <p className="story-paragraph">{t.about.p3}</p>
 

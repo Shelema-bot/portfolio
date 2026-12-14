@@ -29,6 +29,8 @@ function Contact() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText("shelemaagari@gmail.com");
@@ -49,20 +51,30 @@ function Contact() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-
-    const subjectLine = encodeURIComponent(formData.subject || `Inquiry from ${formData.name}`);
-    const bodyContent = encodeURIComponent(
-      `From: ${formData.name} (${formData.email})\n\nMessage:\n${formData.message}`
-    );
-    window.location.href = `mailto:shelemaagari@gmail.com?subject=${subjectLine}&body=${bodyContent}`;
-
-    setTimeout(() => {
-      setSubmitted(false);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 4000);
+    setIsSubmitting(true);
+    setSubmitError('');
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL || '';
+      const res = await fetch(`${apiUrl}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      if (res.ok) {
+        setSubmitted(true);
+        setFormData({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setSubmitError('Something went wrong. Please try again.');
+      }
+    } catch {
+      const subject = encodeURIComponent(formData.subject || 'Portfolio Contact');
+      const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
+      window.location.href = `mailto:shelemaagari@gmail.com?subject=${subject}&body=${body}`;
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -304,9 +316,11 @@ function Contact() {
               ></textarea>
             </div>
 
-            <button type="submit" className="btn btn-primary submit-btn">
-              <FaPaperPlane /> {submitted ? t.contact.sending : t.contact.sendBtn}
+            <button type="submit" className="btn btn-primary submit-btn" disabled={isSubmitting}>
+              <FaPaperPlane /> {isSubmitting ? 'Sending...' : submitted ? t.contact.sending : t.contact.sendBtn}
             </button>
+
+            {submitError && <p className="contact-error" style={{color:'#ef4444',marginTop:'8px',fontSize:'14px'}}>{submitError}</p>}
 
             {submitted && (
               <div className="form-success-alert">
