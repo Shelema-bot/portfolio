@@ -29,6 +29,26 @@ import bedoAcademyPreview from "../../assets/bedo_academy_preview.png";
 import useFetch from "../../hooks/useApi";
 import { SkeletonCard } from "../../Components/Skeleton";
 
+function mapApiProject(p) {
+  return {
+    id: p._id || p.id,
+    title: p.title,
+    slug: p.slug,
+    tagline: p.tagline || '',
+    description: p.description || '',
+    status: p.status || 'live',
+    highlights: p.highlights || [],
+    features: (p.features || []).map(f => ({ icon: null, text: typeof f === 'string' ? f : f.text || '' })),
+    technologies: p.techStack || [],
+    liveUrl: p.liveUrl || '',
+    githubUrl: p.githubUrl || '',
+    telegramUrl: p.telegramUrl || '',
+    videoUrl: p.videoUrl || '',
+    isTelegram: !!(p.telegramUrl),
+    hasVideo: !!(p.videoUrl),
+  };
+}
+
 function Projects({ hideHeader = false }) {
   const [filter, setFilter] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
@@ -194,15 +214,19 @@ function Projects({ hideHeader = false }) {
   // JSX icons and local asset images are kept from the hardcoded array).
   const projects = (apiProjects && !projectsError && Array.isArray(apiProjects))
     ? hardcodedProjects.map((local) => {
-        const remote = apiProjects.find((r) => r.id === local.id || r.slug === local.id);
+        const remote = apiProjects.find((r) => r.slug === local.id || r._id === local.id);
         if (!remote) return local;
+        const mapped = mapApiProject(remote);
         return {
           ...local,
-          title: remote.title || local.title,
-          tagline: remote.tagline || local.tagline,
-          description: remote.description || local.description,
-          liveUrl: remote.liveUrl || local.liveUrl,
-          githubUrl: remote.githubUrl || local.githubUrl,
+          ...mapped,
+          image: local.image,
+          features: local.features.map((f, i) => ({
+            icon: f.icon,
+            text: (remote.features && remote.features[i])
+              ? (typeof remote.features[i] === 'string' ? remote.features[i] : remote.features[i].text || f.text)
+              : f.text,
+          })),
         };
       })
     : hardcodedProjects;
@@ -511,7 +535,17 @@ export function TaskBoard({ boardId }) {
                 </div>
 
                 <h3 className="project-heading">{currentProject.title}</h3>
+                <span className={`project-status-badge project-status-${currentProject.status || 'live'}`}>
+                  {currentProject.status || 'live'}
+                </span>
                 <p className="project-tagline">{currentProject.tagline}</p>
+                {currentProject.highlights?.length > 0 && (
+                  <div className="project-highlights">
+                    {currentProject.highlights.map((h, i) => (
+                      <span key={i} className="project-highlight-pill">{h}</span>
+                    ))}
+                  </div>
+                )}
                 <p className="project-summary">{currentProject.description}</p>
 
                 {/* Key Features */}
@@ -814,6 +848,16 @@ export function TaskBoard({ boardId }) {
               <div className="modal-header">
                 <span className="modal-badge">{activeModalProject.label}</span>
                 <h3>{activeModalProject.title}</h3>
+                <span className={`project-status-badge project-status-${activeModalProject.status || 'live'}`}>
+                  {activeModalProject.status || 'live'}
+                </span>
+                {activeModalProject.highlights?.length > 0 && (
+                  <div className="project-highlights">
+                    {activeModalProject.highlights.map((h, i) => (
+                      <span key={i} className="project-highlight-pill">{h}</span>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="modal-body">
@@ -834,7 +878,7 @@ export function TaskBoard({ boardId }) {
                   <ul className="modal-feature-list">
                     {activeModalProject.features.map((f, i) => (
                       <li key={i}>
-                        <span className="modal-bullet-icon">{f.icon}</span>
+                        <span className="modal-bullet-icon">{f.icon ?? <FaCheckCircle />}</span>
                         <span>{f.text}</span>
                       </li>
                     ))}
@@ -851,6 +895,20 @@ export function TaskBoard({ boardId }) {
                     ))}
                   </div>
                 </div>
+
+                {activeModalProject.videoUrl && (
+                  <div className="modal-info-block">
+                    <h4>Watch Demo</h4>
+                    <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: 10 }}>
+                      <iframe
+                        src={activeModalProject.videoUrl.replace('watch?v=', 'embed/')}
+                        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
+                        allowFullScreen
+                        title="Demo video"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="modal-footer">
@@ -875,6 +933,17 @@ export function TaskBoard({ boardId }) {
                   >
                     <FaPlay /> {t.projects.watchVideo}
                   </button>
+                )}
+
+                {activeModalProject.telegramUrl && (
+                  <a
+                    href={activeModalProject.telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary"
+                  >
+                    <FaTelegramPlane /> Open Bot
+                  </a>
                 )}
 
                 <a

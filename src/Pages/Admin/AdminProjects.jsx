@@ -16,6 +16,12 @@ const EMPTY_FORM = {
   category: 'Web',
   featured: false,
   order: 0,
+  tagline: '',
+  highlights: [],
+  features: [],
+  videoUrl: '',
+  status: 'live',
+  telegramUrl: '',
 };
 
 function toSlug(str) {
@@ -34,6 +40,7 @@ export default function AdminProjects() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [tagInput, setTagInput] = useState('');
+  const [highlightInput, setHighlightInput] = useState('');
 
   async function loadProjects() {
     setLoading(true);
@@ -53,6 +60,7 @@ export default function AdminProjects() {
     setEditingProject(null);
     setForm(EMPTY_FORM);
     setTagInput('');
+    setHighlightInput('');
     setShowModal(true);
   }
 
@@ -69,8 +77,15 @@ export default function AdminProjects() {
       category: project.category || 'Web',
       featured: project.featured || false,
       order: project.order || 0,
+      tagline: project.tagline || '',
+      highlights: project.highlights || [],
+      features: project.features || [],
+      videoUrl: project.videoUrl || '',
+      status: project.status || 'live',
+      telegramUrl: project.telegramUrl || '',
     });
     setTagInput('');
+    setHighlightInput('');
     setShowModal(true);
   }
 
@@ -182,6 +197,7 @@ export default function AdminProjects() {
                 <th>Image</th>
                 <th>Title</th>
                 <th>Category</th>
+                <th>Status</th>
                 <th>Featured</th>
                 <th>Order</th>
                 <th>Actions</th>
@@ -213,6 +229,9 @@ export default function AdminProjects() {
                   <td>{project.title}</td>
                   <td>
                     <span className="admin-badge-new">{project.category}</span>
+                  </td>
+                  <td>
+                    <span className={`admin-badge-${project.status || 'live'}`}>{project.status || 'live'}</span>
                   </td>
                   <td>
                     <input
@@ -251,7 +270,7 @@ export default function AdminProjects() {
               ))}
               {projects.length === 0 && (
                 <tr>
-                  <td colSpan={6} style={{ color: '#94a3b8', textAlign: 'center' }}>
+                  <td colSpan={7} style={{ color: '#94a3b8', textAlign: 'center' }}>
                     No projects yet.
                   </td>
                 </tr>
@@ -371,6 +390,116 @@ export default function AdminProjects() {
                   onChange={e => setForm(f => ({ ...f, githubUrl: e.target.value }))}
                   placeholder="https://github.com/…"
                 />
+              </div>
+
+              {/* Tagline */}
+              <div className="admin-form-group">
+                <label className="admin-form-label">Tagline</label>
+                <input
+                  className="admin-input"
+                  value={form.tagline}
+                  onChange={e => setForm(f => ({ ...f, tagline: e.target.value }))}
+                  placeholder="Short project tagline"
+                />
+              </div>
+
+              {/* Status */}
+              <div className="admin-form-group">
+                <label className="admin-form-label">Status</label>
+                <select
+                  className="admin-select"
+                  value={form.status}
+                  onChange={e => setForm(f => ({ ...f, status: e.target.value }))}
+                >
+                  <option value="live">live</option>
+                  <option value="wip">wip</option>
+                  <option value="archived">archived</option>
+                </select>
+              </div>
+
+              {/* Telegram URL */}
+              <div className="admin-form-group">
+                <label className="admin-form-label">Telegram URL</label>
+                <input
+                  className="admin-input"
+                  value={form.telegramUrl}
+                  onChange={e => setForm(f => ({ ...f, telegramUrl: e.target.value }))}
+                  placeholder="https://t.me/…"
+                />
+              </div>
+
+              {/* Video URL */}
+              <div className="admin-form-group">
+                <label className="admin-form-label">Video URL</label>
+                <input
+                  className="admin-input"
+                  value={form.videoUrl}
+                  onChange={e => setForm(f => ({ ...f, videoUrl: e.target.value }))}
+                  placeholder="https://youtube.com/watch?v=…"
+                />
+              </div>
+
+              {/* Highlights */}
+              <div className="admin-form-group">
+                <label className="admin-form-label">Highlights</label>
+                <div className="tag-input-container">
+                  {form.highlights.map((tag, idx) => (
+                    <span key={idx} className="admin-tag">
+                      {tag}
+                      <button
+                        type="button"
+                        onClick={() => setForm(f => ({ ...f, highlights: f.highlights.filter((_, i) => i !== idx) }))}
+                      >×</button>
+                    </span>
+                  ))}
+                  <input
+                    value={highlightInput}
+                    onChange={e => setHighlightInput(e.target.value)}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' || e.key === ',') {
+                        e.preventDefault();
+                        const tag = highlightInput.trim().replace(/,$/, '');
+                        if (tag && !form.highlights.includes(tag)) {
+                          setForm(f => ({ ...f, highlights: [...f.highlights, tag] }));
+                        }
+                        setHighlightInput('');
+                      }
+                    }}
+                    placeholder="Add highlight, press Enter"
+                  />
+                </div>
+              </div>
+
+              {/* Features */}
+              <div className="admin-form-group">
+                <label className="admin-form-label">Features</label>
+                {form.features.map((feat, idx) => (
+                  <div key={idx} className="admin-flex" style={{ marginBottom: 6 }}>
+                    <input
+                      className="admin-input"
+                      value={feat}
+                      onChange={e => setForm(f => {
+                        const updated = [...f.features];
+                        updated[idx] = e.target.value;
+                        return { ...f, features: updated };
+                      })}
+                      placeholder={`Feature ${idx + 1}`}
+                    />
+                    <button
+                      type="button"
+                      className="admin-btn-danger admin-btn-sm"
+                      onClick={() => setForm(f => ({ ...f, features: f.features.filter((_, i) => i !== idx) }))}
+                    >×</button>
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  className="admin-btn-ghost"
+                  style={{ marginTop: 4 }}
+                  onClick={() => setForm(f => ({ ...f, features: [...f.features, ''] }))}
+                >
+                  + Add Feature
+                </button>
               </div>
 
               {/* Category */}
