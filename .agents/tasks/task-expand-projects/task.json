@@ -1,0 +1,7 @@
+{
+  "task_id": "task-expand-projects",
+  "task_description": "Expand the Projects feature: add tagline/highlights/features/videoUrl/status/telegramUrl to the Mongoose model, seed data, Zod schema, admin routes, AdminProjects UI panel, and public Projects.jsx slideshow/modal. Add matching CSS badges and pills.",
+  "status": "completed",
+  "feature_order": ["FEAT-001", "FEAT-002"],
+  "blocked_reason": null
+}
