@@ -1,101 +1,135 @@
-# Shelema Ageri - Professional Developer Portfolio
+# Shelema Ageri — Portfolio
 
-[![Live Demo](https://img.shields.io/badge/Demo-Live%20Portfolio-blue?style=for-the-badge&logo=googlechrome&logoColor=white)](https://shelema-bot.github.io/portfolio/)
-[![GitHub Profile](https://img.shields.io/badge/GitHub-Shelema--bot-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Shelema-bot)
-[![MERN Stack](https://img.shields.io/badge/Stack-MERN-green?style=for-the-badge)](https://shelema-bot.github.io/portfolio/)
+A dynamic full-stack developer portfolio with a secure admin panel for content management.
 
-> **Full Stack MERN Developer & Computer Science Student at Haramaya University**  
-> Architecting scalable web applications, RESTful APIs, and modern responsive interfaces with React, Node.js, Express.js, and MongoDB.
+**Live URL:** https://shelema-ageri-portfolio-versio-1.vercel.app
 
----
+## Tech Stack
 
-## 🌟 Overview
+| Layer | Technology |
+|-------|------------|
+| Frontend | React 19, Vite, Framer Motion, deployed on Vercel |
+| Backend | Node.js, Express, deployed on Render |
+| Database | MongoDB Atlas (Mongoose) |
+| Auth | JWT in httpOnly cookies, bcrypt |
+| Images | Cloudinary |
+| Validation | Zod |
 
-This repository contains the source code for the personal portfolio of **Shelema Ageri**. The portfolio is developed with modern frontend best practices, interactive motion design, glassmorphism aesthetics, and clean component architecture.
-
-### Key Sections:
-- **Hero**: Engaging greeting, quick stats bar, profile showcase with floating tech chips, and direct CV download.
-- **About**: Academic and technical narrative (BSc in Computer Science @ Haramaya University), core pillars, and engineering philosophy.
-- **Skills Matrix**: Categorized tech stack with interactive filters (Frontend, Backend, Database, Tools & DevOps).
-- **Featured Projects**: Showcase of real-world applications including the flagship **Tech & Electronics E-Commerce Platform**, university event hubs, and microservices.
-- **Contact**: Direct communication channels (Email, Phone, GitHub) with one-click copy functionality and an interactive message form.
-
----
-
-## 🛠️ Tech Stack
-
-- **Frontend**: React 19, JavaScript (ES6+), HTML5, CSS3, Framer Motion
-- **Icons**: React Icons (`react-icons/fa`, `react-icons/si`)
-- **Build Tool**: Vite 8
-- **Linter**: Oxlint
-- **CI/CD & Hosting**: GitHub Actions & GitHub Pages
-
----
-
-## 🚀 Getting Started Locally
+## Local Development
 
 ### Prerequisites
-- Node.js (v18 or higher recommended)
-- npm or yarn
+- Node.js 18+
+- MongoDB Atlas cluster (free tier works)
+- Cloudinary account (free tier)
 
-### Installation
+### Frontend
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Shelema-bot/portfolio.git
-   cd portfolio
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the local development server:**
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:5173` in your browser.
-
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
-
-5. **Preview production build:**
-   ```bash
-   npm run preview
-   ```
-
----
-
-## 🌐 Deployment Options
-
-### 1. Vercel (Recommended)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Shelema-bot/portfolio)
-- Includes optimized [vercel.json](file:///c:/Users/negie/OneDrive/Desktop/mywebsite/portfolio/vercel.json) with SPA rewrites and Vite framework configuration.
-- To deploy: Click the button above or import `Shelema-bot/portfolio` at [vercel.com/new](https://vercel.com/new).
-
-### 2. Render
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Shelema-bot/portfolio)
-- Includes [render.yaml](file:///c:/Users/negie/OneDrive/Desktop/mywebsite/portfolio/render.yaml) blueprint specification for automated static site deployment.
-- To deploy: Click the button above or create a **New Static Site** at [dashboard.render.com](https://dashboard.render.com).
-
-### 3. Automated GitHub Pages (CI/CD)
-The project includes a GitHub Actions workflow located at [.github/workflows/deploy.yml](file:///c:/Users/negie/OneDrive/Desktop/mywebsite/portfolio/.github/workflows/deploy.yml). Every commit pushed to `main` automatically triggers a build and deploys to GitHub Pages:
-- **Live URL**: [https://shelema-bot.github.io/portfolio/](https://shelema-bot.github.io/portfolio/)
-
-### 4. Manual Deployment via gh-pages
 ```bash
-npm run deploy
+# In the project root
+npm install
+# Create .env.local (copy from .env.example)
+echo "VITE_API_URL=http://localhost:5000" > .env.local
+npm run dev
 ```
 
----
+### Backend
 
-## 📬 Contact & Connect
+```bash
+cd server
+npm install
+# Copy and fill in environment variables
+cp .env.example .env
+# Edit .env with your values (see Environment Variables below)
+npm run dev
+```
 
-- **Name**: Shelema Ageri
-- **Email**: [shelemaagari@gmail.com](mailto:shelemaagari@gmail.com)
-- **Phone**: +251 974 007 772 / 0974007772
-- **GitHub**: [@Shelema-bot](https://github.com/Shelema-bot)
-- **Location**: Haramaya & Addis Ababa, Ethiopia
+## Environment Variables
+
+### Root `.env.local` (frontend)
+
+| Variable | Description | Example |
+|----------|-------------|--------|
+| `VITE_API_URL` | Backend API base URL | `http://localhost:5000` |
+
+### `server/.env` (backend)
+
+| Variable | Description | Example |
+|----------|-------------|--------|
+| `MONGODB_URI` | MongoDB Atlas connection string | `mongodb+srv://...` |
+| `JWT_SECRET` | Secret for signing JWTs (32+ chars) | `your-secret-here` |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name | `dxxxxxx` |
+| `CLOUDINARY_API_KEY` | Cloudinary API key | `123456789` |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret | `xxxxx` |
+| `ADMIN_EMAIL` | Seed script admin email | `admin@example.com` |
+| `ADMIN_PASSWORD` | Seed script admin password (8+ chars) | `StrongPass123` |
+| `FRONTEND_URL` | Allowed CORS origin | `https://your-site.vercel.app` |
+| `PORT` | Server port | `5000` |
+
+## Seed the Database
+
+Creates the admin account and populates sample data:
+
+```bash
+cd server
+node scripts/seed.js
+```
+
+Admin credentials are read from `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `server/.env`.
+
+## Deployment
+
+### Frontend → Vercel
+
+1. Connect your GitHub repo to Vercel
+2. Framework: Vite (auto-detected)
+3. Add environment variable `VITE_API_URL` = your Render backend URL
+4. Deploy
+
+### Backend → Render
+
+1. Create a new **Web Service** on Render
+2. Connect your GitHub repo
+3. Root directory: `server`
+4. Build command: `npm install`
+5. Start command: `node index.js`
+6. Add all `server/.env` variables in the Render dashboard
+7. Deploy
+
+### Database → MongoDB Atlas
+
+1. Create a free cluster at [mongodb.com/atlas](https://www.mongodb.com/atlas)
+2. Add a database user and whitelist Render's IPs (or allow all: `0.0.0.0/0` for simplicity)
+3. Copy the connection string into `MONGODB_URI`
+
+## Admin Panel
+
+Visit `/admin/login` and sign in with the credentials set in your seed script env vars.
+
+Features:
+- Dashboard with stats (projects, skills, unread messages)
+- Full CRUD for Projects, Skills, Experience/Education
+- Profile editor with Cloudinary image upload
+- Contact message inbox (read/delete)
+
+## Running Tests
+
+```bash
+npm run test
+```
+
+## Project Structure
+
+```
+portfolio/
+├── src/              # React frontend
+│   ├── Components/   # Shared UI components
+│   ├── Pages/        # Route pages (including Admin/)
+│   ├── context/      # React context providers
+│   └── hooks/        # API hooks
+├── server/           # Express backend
+│   ├── models/       # Mongoose models
+│   ├── routes/       # API routes
+│   ├── middleware/   # Auth, rate limiting, validation
+│   └── scripts/      # Seed script
+└── public/           # Static assets
+```
