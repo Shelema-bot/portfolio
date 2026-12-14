@@ -214,7 +214,13 @@ function Projects({ hideHeader = false }) {
   // JSX icons and local asset images are kept from the hardcoded array).
   const projects = (apiProjects && !projectsError && Array.isArray(apiProjects))
     ? hardcodedProjects.map((local) => {
-        const remote = apiProjects.find((r) => r.slug === local.id || r._id === local.id);
+        const remote = apiProjects.find(
+          (r) =>
+            r.slug === local.id ||
+            r._id === local.id ||
+            r.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') ===
+              local.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+        );
         if (!remote) return local;
         const mapped = mapApiProject(remote);
         return {
@@ -901,7 +907,17 @@ export function TaskBoard({ boardId }) {
                     <h4>Watch Demo</h4>
                     <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0, overflow: 'hidden', borderRadius: 10 }}>
                       <iframe
-                        src={activeModalProject.videoUrl.replace('watch?v=', 'embed/')}
+                        src={(() => {
+                          const url = activeModalProject.videoUrl;
+                          // youtu.be/<id> short link
+                          const shortMatch = url.match(/youtu\.be\/([A-Za-z0-9_-]+)/);
+                          if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
+                          // watch?v=<id> standard link
+                          const watchMatch = url.match(/[?&]v=([A-Za-z0-9_-]+)/);
+                          if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
+                          // already an embed or other URL — pass through
+                          return url;
+                        })()}
                         style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
                         allowFullScreen
                         title="Demo video"
