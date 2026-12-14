@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
 import { LanguageProvider } from "./context/LanguageContext";
 import { CookieConsentProvider } from "./context/CookieConsentContext";
+import { AdminAuthProvider } from "./context/AdminAuthContext";
 import Navbar from "./Components/Navbar/Navbar";
 import Home from "./Pages/Home/Home";
 import About from "./Pages/About/About";
@@ -19,61 +20,84 @@ import CookieBanner from "./Components/CookieConsent/CookieConsent";
 import CookiePreferencesModal from "./Components/CookieConsent/CookiePreferencesModal";
 import ZipTrail from "./Pages/Games/ZipTrail/ZipTrail";
 import Privacy from "./Pages/Privacy/Privacy";
+import AdminLogin from "./Pages/Admin/AdminLogin";
+import AdminLayout from "./Pages/Admin/AdminLayout";
+import AdminDashboard from "./Pages/Admin/AdminDashboard";
+import AdminProjects from "./Pages/Admin/AdminProjects";
+import AdminSkills from "./Pages/Admin/AdminSkills";
+import AdminExperience from "./Pages/Admin/AdminExperience";
+import AdminProfile from "./Pages/Admin/AdminProfile";
+import AdminMessages from "./Pages/Admin/AdminMessages";
+import ProtectedRoute from "./Components/ProtectedRoute";
+import NotFound from "./Pages/NotFound/NotFound";
 
 function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
-    <CookieConsentProvider>
-      <ThemeProvider>
-        <LanguageProvider>
-          {/* Skip to main content — accessibility */}
-          <a
-            href="#main-content"
-            className="skip-to-content"
-            tabIndex={0}
-          >
-            Skip to main content
-          </a>
+    <AdminAuthProvider>
+      <CookieConsentProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            {/* Skip to main content — accessibility */}
+            <a
+              href="#main-content"
+              className="skip-to-content"
+              tabIndex={0}
+            >
+              Skip to main content
+            </a>
 
-          <CookieBanner />
-          <CookiePreferencesModal />
+            <CookieBanner />
+            <CookiePreferencesModal />
 
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <div className="portfolio-app">
-                  <ScrollProgress />
-                  <Navbar onSearchOpen={() => setIsSearchOpen(true)} />
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <div className="portfolio-app">
+                    <ScrollProgress />
+                    <Navbar onSearchOpen={() => setIsSearchOpen(true)} />
 
-                  <main id="main-content">
-                    <Home />
-                    <About />
-                    <Skills />
-                    <div id="work" className="work-anchor" />
-                    <Projects />
-                    <Services />
-                    <Experience />
-                    <Contact />
-                  </main>
+                    <main id="main-content">
+                      <Home />
+                      <About />
+                      <Skills />
+                      <div id="work" className="work-anchor" />
+                      <Projects />
+                      <Services />
+                      <Experience />
+                      <Contact />
+                    </main>
 
-                  <Footer />
-                  <AIAssistant />
+                    <Footer />
+                    <AIAssistant />
 
-                  <SearchModal
-                    isOpen={isSearchOpen}
-                    onClose={() => setIsSearchOpen(false)}
-                  />
-                </div>
-              }
-            />
-            <Route path="/games/zip-trail" element={<ZipTrail />} />
-            <Route path="/privacy" element={<Privacy />} />
-          </Routes>
-        </LanguageProvider>
-      </ThemeProvider>
-    </CookieConsentProvider>
+                    <SearchModal
+                      isOpen={isSearchOpen}
+                      onClose={() => setIsSearchOpen(false)}
+                    />
+                  </div>
+                }
+              />
+              <Route path="/games/zip-trail" element={<ZipTrail />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/admin/login" element={<AdminLogin />} />
+              <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
+                <Route index element={<Navigate to="/admin/dashboard" replace />} />
+                <Route path="dashboard" element={<AdminDashboard />} />
+                <Route path="projects" element={<AdminProjects />} />
+                <Route path="skills" element={<AdminSkills />} />
+                <Route path="experience" element={<AdminExperience />} />
+                <Route path="profile" element={<AdminProfile />} />
+                <Route path="messages" element={<AdminMessages />} />
+              </Route>
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </LanguageProvider>
+        </ThemeProvider>
+      </CookieConsentProvider>
+    </AdminAuthProvider>
   );
 }
 
