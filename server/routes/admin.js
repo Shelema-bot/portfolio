@@ -139,4 +139,16 @@ router.delete('/messages/:id', async (req, res) => {
   } catch { return res.status(500).json({ error: 'Server error' }); }
 });
 
+router.post('/change-password', async (req, res) => {
+  try {
+    const { password } = req.body;
+    if (!password || password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters' });
+    const bcrypt = require('bcryptjs');
+    const Admin = require('../models/Admin');
+    const passwordHash = await bcrypt.hash(password, 12);
+    await Admin.findByIdAndUpdate(req.admin.id, { passwordHash });
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: 'Failed to update password' }); }
+});
+
 module.exports = router;

@@ -30,6 +30,12 @@ export default function AdminProfile() {
   const [error, setError] = useState('');
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
 
+  // Password change state
+  const [pwForm, setPwForm] = useState({ newPassword: '', confirmPassword: '' });
+  const [pwSaving, setPwSaving] = useState(false);
+  const [pwSuccess, setPwSuccess] = useState('');
+  const [pwError, setPwError] = useState('');
+
   useEffect(() => {
     async function loadProfile() {
       setLoading(true);
@@ -105,6 +111,33 @@ export default function AdminProfile() {
       setError('Failed to save profile.');
     }
     setSaving(false);
+  }
+
+  async function handleChangePassword(e) {
+    e.preventDefault();
+    setPwError('');
+    setPwSuccess('');
+    if (pwForm.newPassword.length < 8) {
+      setPwError('Password must be at least 8 characters.');
+      return;
+    }
+    if (pwForm.newPassword !== pwForm.confirmPassword) {
+      setPwError('Passwords do not match.');
+      return;
+    }
+    setPwSaving(true);
+    const { ok, data } = await adminFetch('/admin/change-password', {
+      method: 'POST',
+      body: JSON.stringify({ password: pwForm.newPassword }),
+    });
+    if (ok) {
+      setPwSuccess('Password changed successfully.');
+      setPwForm({ newPassword: '', confirmPassword: '' });
+      setTimeout(() => setPwSuccess(''), 3000);
+    } else {
+      setPwError(data?.error || 'Failed to update password.');
+    }
+    setPwSaving(false);
   }
 
   if (loading) return <p style={{ color: '#94a3b8' }}>Loading…</p>;
@@ -246,6 +279,46 @@ export default function AdminProfile() {
           </button>
         </div>
       </form>
+
+      {/* Change Password Section */}
+      <div style={{ marginTop: 32, borderTop: '1px solid #334155', paddingTop: 24 }}>
+        <h3 style={{ color: '#e2e8f0', fontFamily: 'var(--font-heading, Space Grotesk, sans-serif)', marginBottom: 12 }}>
+          Change Password
+        </h3>
+
+        {pwError && <div className="admin-error">{pwError}</div>}
+        {pwSuccess && <div className="admin-success">{pwSuccess}</div>}
+
+        <form className="admin-form" onSubmit={handleChangePassword}>
+          <div className="admin-form-group">
+            <label className="admin-form-label">New Password</label>
+            <input
+              className="admin-input"
+              type="password"
+              value={pwForm.newPassword}
+              onChange={e => setPwForm(f => ({ ...f, newPassword: e.target.value }))}
+              placeholder="Minimum 8 characters"
+              autoComplete="new-password"
+            />
+          </div>
+          <div className="admin-form-group">
+            <label className="admin-form-label">Confirm New Password</label>
+            <input
+              className="admin-input"
+              type="password"
+              value={pwForm.confirmPassword}
+              onChange={e => setPwForm(f => ({ ...f, confirmPassword: e.target.value }))}
+              placeholder="Repeat new password"
+              autoComplete="new-password"
+            />
+          </div>
+          <div style={{ marginTop: 8 }}>
+            <button type="submit" className="admin-btn-primary" disabled={pwSaving}>
+              {pwSaving ? 'Updating…' : 'Change Password'}
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

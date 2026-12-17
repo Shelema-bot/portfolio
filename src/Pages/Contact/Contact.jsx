@@ -69,9 +69,7 @@ function Contact() {
         setSubmitError('Something went wrong. Please try again.');
       }
     } catch {
-      const subject = encodeURIComponent(formData.subject || 'Portfolio Contact');
-      const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`);
-      window.location.href = `mailto:shelemaagari@gmail.com?subject=${subject}&body=${body}`;
+      setSubmitError('Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -317,14 +315,14 @@ function Contact() {
             </div>
 
             <button type="submit" className="btn btn-primary submit-btn" disabled={isSubmitting}>
-              <FaPaperPlane /> {isSubmitting ? 'Sending...' : submitted ? t.contact.sending : t.contact.sendBtn}
+              <FaPaperPlane /> {isSubmitting ? 'Sending…' : t.contact.sendBtn}
             </button>
 
-            {submitError && <p className="contact-error" style={{color:'#ef4444',marginTop:'8px',fontSize:'14px'}}>{submitError}</p>}
+            {submitError && <p className="contact-error" style={{color:'#ef4444',marginTop:'8px',fontSize:'14px'}}>❌ {submitError}</p>}
 
             {submitted && (
               <div className="form-success-alert">
-                <FaCheck /> {t.contact.successMsg}
+                <FaCheck /> ✅ Message sent!
               </div>
             )}
           </form>

@@ -48,6 +48,13 @@ router.post('/contact', contactLimiter, validate(contactSchema), async (req, res
   try {
     const msg = new Message(req.body);
     await msg.save();
+    if (process.env.EMAIL_USER && process.env.EMAIL_PASS) {
+      try {
+        const nodemailer = require('nodemailer');
+        const transporter = nodemailer.createTransport({ service: 'gmail', auth: { user: process.env.EMAIL_USER, pass: process.env.EMAIL_PASS } });
+        await transporter.sendMail({ from: process.env.EMAIL_USER, to: 'shelemaagari@gmail.com', subject: `Portfolio contact from ${req.body.name}`, text: `Name: ${req.body.name}\nEmail: ${req.body.email}\nSubject: ${req.body.subject || 'N/A'}\n\nMessage:\n${req.body.message}` });
+      } catch (e) { console.error('Email failed:', e.message); }
+    }
     return res.status(201).json({ ok: true });
   } catch { return res.status(500).json({ error: 'Server error' }); }
 });
