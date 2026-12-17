@@ -7,10 +7,54 @@ import {
   FaServer,
   FaDatabase,
   FaTools,
+  FaNodeJs,
+  FaGitAlt,
+  FaPython,
+  FaDocker,
+  FaJs,
+  FaCss3Alt,
+  FaHtml5,
 } from "react-icons/fa";
+import {
+  SiMongodb,
+  SiExpress,
+  SiTailwindcss,
+  SiPostman,
+  SiVercel,
+  SiTypescript,
+  SiPostgresql,
+  SiTensorflow,
+} from "react-icons/si";
+import { TbBrandReactNative } from "react-icons/tb";
 import { useLanguage } from "../../context/LanguageContext";
 import useFetch from "../../hooks/useApi";
 import { SkeletonList } from "../../Components/Skeleton";
+
+// Map skill names → icons (case-insensitive substring match)
+const SKILL_ICON_MAP = [
+  { match: /react\.?js|react/i,         icon: <FaReact style={{color:'#61DAFB'}} /> },
+  { match: /react native/i,             icon: <TbBrandReactNative style={{color:'#61DAFB'}} /> },
+  { match: /javascript|js\b|es6/i,      icon: <FaJs style={{color:'#F7DF1E'}} /> },
+  { match: /typescript|ts\b/i,          icon: <SiTypescript style={{color:'#3178C6'}} /> },
+  { match: /html/i,                     icon: <FaHtml5 style={{color:'#E34F26'}} /> },
+  { match: /css|tailwind/i,             icon: <SiTailwindcss style={{color:'#38BDF8'}} /> },
+  { match: /node\.?js|node\b/i,         icon: <FaNodeJs style={{color:'#68A063'}} /> },
+  { match: /express/i,                  icon: <SiExpress style={{color:'#94a3b8'}} /> },
+  { match: /python/i,                   icon: <FaPython style={{color:'#3776AB'}} /> },
+  { match: /mongodb|mongoose/i,         icon: <SiMongodb style={{color:'#47A248'}} /> },
+  { match: /postgresql|postgres/i,      icon: <SiPostgresql style={{color:'#4169E1'}} /> },
+  { match: /git\b/i,                    icon: <FaGitAlt style={{color:'#F05032'}} /> },
+  { match: /postman/i,                  icon: <SiPostman style={{color:'#FF6C37'}} /> },
+  { match: /vercel|render/i,            icon: <SiVercel style={{color:'#94a3b8'}} /> },
+  { match: /docker/i,                   icon: <FaDocker style={{color:'#2496ED'}} /> },
+  { match: /tensorflow|yolo/i,          icon: <SiTensorflow style={{color:'#FF6F00'}} /> },
+  { match: /openai|gpt|ai\b/i,          icon: <FaServer style={{color:'#10a37f'}} /> },
+];
+
+function getSkillIcon(name) {
+  const entry = SKILL_ICON_MAP.find(e => e.match.test(name));
+  return entry ? entry.icon : <FaLayerGroup style={{color:'#C4B5FD'}} />;
+}
 
 function Skills() {
   const [activeCategory, setActiveCategory] = useState("all");
@@ -85,8 +129,11 @@ function Skills() {
             >
               <div className="skill-card-head">
                 <div className="skill-title-group">
-                  <h3 className="skill-title">{skill.name}</h3>
-                  <span className="skill-note-text">{skill.note}</span>
+                  <div className="skill-name-row">
+                    <span className="skill-icon-wrap">{getSkillIcon(skill.name)}</span>
+                    <h3 className="skill-title">{skill.name}</h3>
+                  </div>
+                  {skill.note && <span className="skill-note-text">{skill.note}</span>}
                 </div>
                 <div className="skill-percentage-pill">{skill.percentage}%</div>
               </div>
@@ -98,7 +145,7 @@ function Skills() {
                   initial={{ width: 0 }}
                   whileInView={{ width: `${skill.percentage}%` }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.9, delay: 0.1, ease: "easeOut" }}
+                  transition={{ duration: 0.9, delay: 0.1 + index * 0.04, ease: "easeOut" }}
                 >
                   <span className="progress-glow"></span>
                 </motion.div>

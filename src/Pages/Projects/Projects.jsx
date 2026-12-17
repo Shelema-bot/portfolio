@@ -24,7 +24,7 @@ const bedoAcademyBanner     = '/projects/bedo-academy.png';
 const techElectronicsBanner = '/projects/tech-electronics-ecommerce.png';
 const smartBotBanner        = '/projects/shelema-smart-bot.png';
 const portfolioBanner       = '/projects/portfolio.png';
-const shelemaAutoBanner     = '/projects/shelema-bot.svg'; // placeholder until banner added
+const shelemaAutoBanner     = '/projects/shelema-bot.png'; // drop shelema-bot.png into public/projects/ to activate
 
 function mapApiProject(p) {
   return {

@@ -85,6 +85,25 @@
   gap: 3px;
 }
 
+.skill-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skill-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(124,58,237,0.1);
+  border: 1px solid rgba(124,58,237,0.18);
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
 .skill-title {
   font-size: 15px;
   font-weight: 800;

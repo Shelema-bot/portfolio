@@ -82,83 +82,19 @@ function Footer() {
           </ul>
         </div>
 
-        {/* Follow Us / Social Media */}
+        {/* Follow Us / Social Media — horizontal 2-row grid */}
         <div className="footer-links-group">
           <h4>{t.footer.followUs || "Follow Us"}</h4>
-          <ul className="footer-social-list">
-            <li>
-              <a
-                href="https://www.linkedin.com/in/shelema-agari-72aa40444/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B9CskwHofQQ%2BfhdreaeLRiw%3D%3D"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                title="LinkedIn"
-              >
-                <FaLinkedin className="icon-linkedin" />
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://t.me/ijoolleeortodoksii"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Telegram Channel"
-                title="Telegram Channel"
-              >
-                <FaTelegramPlane className="icon-telegram" />
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://t.me/ShelemaSmartBot"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Telegram Smart Bot"
-                title="Telegram Smart Bot"
-              >
-                <FaTelegram className="icon-telegram" />
-              </a>
-            </li>
-            <li>
-              <a
-                href="http://www.youtube.com/@shelemalyrics"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube"
-                title="YouTube"
-              >
-                <FaYoutube className="icon-youtube" />
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://tiktok.com/@shelema.lyrics"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TikTok"
-                title="TikTok"
-              >
-                <FaTiktok className="icon-tiktok" />
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.facebook.com/profile.php?id=100092282975303"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                title="Facebook"
-              >
-                <FaFacebook className="icon-facebook" />
-              </a>
-            </li>
-            <li>
-              <a href="https://twitter.com/AgariShele87611" target="_blank" rel="noopener noreferrer"
-                 aria-label="Twitter/X" title="Twitter/X">
-                <FaTwitter className="icon-twitter" />
-              </a>
-            </li>
-          </ul>
+          <div className="footer-social-grid">
+            <a href="https://www.linkedin.com/in/shelema-agari-72aa40444/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B9CskwHofQQ%2BfhdreaeLRiw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><FaLinkedin className="icon-linkedin" /></a>
+            <a href="https://github.com/Shelema-bot" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><FaGithub className="icon-github" /></a>
+            <a href="https://t.me/ijoolleeortodoksii" target="_blank" rel="noopener noreferrer" aria-label="Telegram Channel" title="Telegram Channel"><FaTelegramPlane className="icon-telegram" /></a>
+            <a href="https://t.me/ShelemaSmartBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram Smart Bot" title="Telegram Smart Bot"><FaTelegram className="icon-telegram" /></a>
+            <a href="http://www.youtube.com/@shelemalyrics" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><FaYoutube className="icon-youtube" /></a>
+            <a href="https://tiktok.com/@shelema.lyrics" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><FaTiktok className="icon-tiktok" /></a>
+            <a href="https://www.facebook.com/profile.php?id=100092282975303" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><FaFacebook className="icon-facebook" /></a>
+            <a href="https://twitter.com/AgariShele87611" target="_blank" rel="noopener noreferrer" aria-label="Twitter/X @AgariShele87611" title="Twitter/X"><FaTwitter className="icon-twitter" /></a>
+          </div>
         </div>
 
         {/* Direct Contact Channels */}
