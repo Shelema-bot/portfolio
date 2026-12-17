@@ -8,227 +8,86 @@
   font-family: var(--font-main);
 }
 
-/* Floating Trigger Button: Styled Like Native Mobile Assistant App Button */
+/* Floating Trigger Button — minimal dark pill */
 .ai-trigger-btn.mobile-assistant-btn {
   position: relative;
-  width: 58px;
-  height: 58px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #080d1a;
-  border: none;
+  background: #0f0f14;
+  border: 1px solid rgba(196, 181, 253, 0.18);
   cursor: pointer;
   outline: none;
-  padding: 3px;
-  box-shadow:
-    0 10px 28px -4px rgba(56, 189, 248, 0.5),
-    0 4px 18px rgba(192, 132, 252, 0.4),
-    0 0 25px rgba(244, 63, 94, 0.25);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   user-select: none;
 }
 
 .ai-trigger-btn.mobile-assistant-btn:hover {
-  box-shadow:
-    0 14px 34px -2px rgba(56, 189, 248, 0.75),
-    0 0 32px rgba(192, 132, 252, 0.65),
-    0 0 40px rgba(244, 63, 94, 0.35);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
 }
 
-/* Ambient Pulsing Glow Aura */
-.mobile-assistant-aura {
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(56, 189, 248, 0.65) 0%,
-    rgba(192, 132, 252, 0.45) 45%,
-    rgba(244, 63, 94, 0.2) 70%,
-    transparent 80%
-  );
-  filter: blur(8px);
-  animation: assistant-aura-breathe 2.8s ease-in-out infinite alternate;
-  pointer-events: none;
-  z-index: 0;
+.ai-trigger-btn.mobile-assistant-btn:focus-visible {
+  outline: 2px solid #C4B5FD;
+  outline-offset: 3px;
 }
 
-@keyframes assistant-aura-breathe {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.5;
-  }
-  100% {
-    transform: scale(1.22);
-    opacity: 0.95;
-  }
+[data-theme="light"] .ai-trigger-btn.mobile-assistant-btn {
+  background: #1a1a2e;
+  border-color: rgba(124, 58, 237, 0.25);
 }
 
-/* Glowing Multi-Color Chromatic Ring (Gemini & Mobile Assistant Style) */
-.mobile-assistant-chromatic-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    #38bdf8 0%,
-    #818cf8 25%,
-    #c084fc 50%,
-    #f43f5e 72%,
-    #fbbf24 88%,
-    #38bdf8 100%
-  );
-  animation: assistant-chromatic-spin 3.8s linear infinite;
-  z-index: 1;
-}
-
-@keyframes assistant-chromatic-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Dark Glass Core Inside Ring */
-.mobile-assistant-core {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #131c31 0%, #060b17 100%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-/* Iconic 4-Point Gemini Sparkle Star */
+/* Sparkle icon inside button */
 .assistant-sparkle-svg {
-  width: 27px;
-  height: 27px;
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.9));
-  animation: assistant-star-pulse 2.6s ease-in-out infinite alternate;
-  transition: transform 0.3s ease;
+  width: 22px;
+  height: 22px;
+  display: block;
+  flex-shrink: 0;
 }
 
-.ai-trigger-btn:hover .assistant-sparkle-svg {
-  transform: scale(1.15) rotate(8deg);
-}
-
-@keyframes assistant-star-pulse {
-  0% {
-    transform: scale(0.92) rotate(0deg);
-  }
-  50% {
-    transform: scale(1.08) rotate(4deg);
-  }
-  100% {
-    transform: scale(0.96) rotate(-3deg);
-  }
-}
-
-.assistant-accent-sparkle {
-  position: absolute;
-  top: 9px;
-  right: 10px;
-  font-size: 10px;
-  color: #fbbf24;
-  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9));
-  animation: accent-sparkle-twinkle 2s ease-in-out infinite alternate;
-}
-
-@keyframes accent-sparkle-twinkle {
-  0% {
-    opacity: 0.4;
-    transform: scale(0.8);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1.25);
-  }
-}
-
-.ai-status-indicator {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: #10b981;
-  border: 2px solid #080d1a;
-  box-shadow: 0 0 8px #10b981;
-  z-index: 3;
-}
-
-.ai-status-ping {
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  background: #10b981;
-  opacity: 0.6;
-  animation: ai-ping-wave 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes ai-ping-wave {
-  75%, 100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}
-
-/* Tooltip on Hover - Elegant Glass Pill with No Distracting Surrounding Text by Default */
+/* Tooltip */
 .ai-btn-tooltip {
   position: absolute;
-  right: calc(100% + 14px);
+  right: calc(100% + 12px);
   top: 50%;
-  transform: translateY(-50%) translateX(10px);
+  transform: translateY(-50%) translateX(8px);
   background: rgba(11, 19, 41, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: #ffffff;
-  padding: 8px 14px;
+  padding: 6px 12px;
   border-radius: var(--radius-full);
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
+  font-weight: 500;
   white-space: nowrap;
-  border: 1px solid rgba(var(--primary-rgb), 0.35);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(196, 181, 253, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   opacity: 0;
   pointer-events: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   z-index: 10;
 }
 
 [data-theme="light"] .ai-btn-tooltip {
   background: rgba(255, 255, 255, 0.94);
   color: #0f172a;
-  border-color: rgba(var(--primary-rgb), 0.4);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-color: rgba(124, 58, 237, 0.3);
 }
 
-.ai-tooltip-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 6px #10b981;
-}
-
-.ai-trigger-btn:hover .ai-btn-tooltip,
-.ai-trigger-btn:focus-visible .ai-btn-tooltip {
-  opacity: 1;
-  transform: translateY(-50%) translateX(0);
+@media (prefers-reduced-motion: no-preference) {
+  .ai-btn-tooltip {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .ai-trigger-btn:hover .ai-btn-tooltip,
+  .ai-trigger-btn:focus-visible .ai-btn-tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
 }
 
 /* Chat Drawer Window */
@@ -256,25 +115,29 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 18px;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px 16px;
+  background: #0f0f14;
+  border-bottom: 1px solid rgba(196, 181, 253, 0.12);
+}
+
+[data-theme="light"] .ai-chat-header {
+  background: #1a1a2e;
 }
 
 .ai-header-info {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .ai-avatar-wrapper {
   position: relative;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 2px solid var(--primary);
-  box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.35);
+  border: 1px solid rgba(196, 181, 253, 0.3);
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .ai-avatar {
@@ -284,26 +147,15 @@
   object-fit: cover;
 }
 
-.ai-avatar-online {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 10px;
-  height: 10px;
-  background: #10b981;
-  border-radius: 50%;
-  border: 2px solid var(--bg-secondary);
-}
-
 .ai-header-text {
   display: flex;
   flex-direction: column;
 }
 
 .ai-header-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+  color: #f8fafc;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -311,15 +163,8 @@
 }
 
 .sparkle-icon {
-  color: var(--primary);
-  font-size: 13px;
-}
-
-.ai-header-status {
-  font-size: 11px;
-  color: var(--text-muted);
-  margin: 0;
-  line-height: 1.2;
+  color: #C4B5FD;
+  font-size: 12px;
 }
 
 .ai-header-actions {
@@ -618,13 +463,13 @@
   }
 
   .ai-trigger-btn.mobile-assistant-btn {
-    width: 52px;
-    height: 52px;
+    width: 42px;
+    height: 42px;
   }
 
   .assistant-sparkle-svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
   }
 
   .ai-btn-tooltip {

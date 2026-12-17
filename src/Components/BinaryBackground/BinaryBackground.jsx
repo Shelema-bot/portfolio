@@ -8,12 +8,17 @@ export default function BinaryBackground() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function getThemeOpacity() {
-      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-      return isDark ? 0.15 : 0.08;
+    // --- Theme helpers ---
+    function getTheme() {
+      const t = document.documentElement.getAttribute('data-theme') || 'dark';
+      if (t === 'light') return { r: 76, g: 29, b: 149, bgA: 0.04, dimA: 0.06, headA: 0.14, trailR: 248, trailG: 250, trailB: 252 };
+      if (t === 'violet') return { r: 168, g: 85, b: 247, bgA: 0.04, dimA: 0.08, headA: 0.22, trailR: 9, trailG: 6, trailB: 20 };
+      if (t === 'emerald') return { r: 16, g: 185, b: 129, bgA: 0.04, dimA: 0.08, headA: 0.22, trailR: 3, trailG: 14, trailB: 8 };
+      if (t === 'amber') return { r: 245, g: 158, b: 11, bgA: 0.04, dimA: 0.08, headA: 0.22, trailR: 16, trailG: 9, trailB: 4 };
+      // dark (default)
+      return { r: 124, g: 58, b: 237, bgA: 0.04, dimA: 0.10, headA: 0.22, trailR: 5, trailG: 8, trailB: 22 };
     }
 
     function resize() {
@@ -22,79 +27,109 @@ export default function BinaryBackground() {
     }
     resize();
 
+    // --- Static mode (prefers-reduced-motion) ---
     if (prefersReducedMotion) {
-      // Static scattered 0s and 1s
       function drawStatic() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const opacity = getThemeOpacity();
-        ctx.font = '14px "JetBrains Mono", monospace';
-        ctx.fillStyle = `rgba(124, 58, 237, ${opacity})`;
-        const cols = Math.floor(canvas.width / 40);
-        const rows = Math.floor(canvas.height / 40);
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            if (Math.random() > 0.65) {
-              ctx.fillText(Math.random() > 0.5 ? '1' : '0', c * 40 + 10, r * 40 + 20);
+        const { r, g, b, dimA } = getTheme();
+        ctx.font = '13px "JetBrains Mono", monospace';
+        const cols = Math.floor(canvas.width / 44);
+        const rows = Math.floor(canvas.height / 44);
+        for (let row = 0; row < rows; row++) {
+          for (let col = 0; col < cols; col++) {
+            if (Math.random() > 0.68) {
+              // Vary opacity per cell for depth
+              const a = dimA * (0.4 + Math.random() * 0.6);
+              ctx.fillStyle = `rgba(${r},${g},${b},${a})`;
+              ctx.fillText(Math.random() > 0.5 ? '1' : '0', col * 44 + 8, row * 44 + 24);
             }
           }
         }
       }
       drawStatic();
-      window.addEventListener('resize', () => { resize(); drawStatic(); });
-      return;
+      const resizeHandler = () => { resize(); drawStatic(); };
+      window.addEventListener('resize', resizeHandler);
+      return () => window.removeEventListener('resize', resizeHandler);
     }
 
-    // Animated mode
-    const fontSize = 14;
-    const colWidth = 20;
+    // --- Animated mode ---
+    const isMobile = window.innerWidth < 768;
+    const colW = isMobile ? 28 : 20;       // wider spacing on mobile = fewer columns
+    const fontSize = isMobile ? 12 : 13;
 
-    let columns = Math.floor(canvas.width / colWidth);
-    // Reduce column count on mobile
-    if (window.innerWidth < 768) {
-      columns = Math.floor(columns * 0.5);
-    }
+    // Multiple layers: each has slightly different speed, size, opacity
+    const layers = [
+      { colW: colW, fontSize, opacityMult: 1.0, speedMod: 1 },        // main layer
+      { colW: colW * 1.6, fontSize: fontSize - 2, opacityMult: 0.5, speedMod: 0.6 }, // back layer
+    ];
 
-    let drops = new Array(columns).fill(1);
+    // Build columns per layer
+    const layerState = layers.map(layer => {
+      const cols = Math.floor(canvas.width / layer.colW);
+      return {
+        drops: new Array(cols).fill(0).map(() => Math.floor(Math.random() * -40)),
+        tickAcc: 0,
+      };
+    });
+
     let animId = null;
     let paused = false;
+    let frameCount = 0;
 
     function draw() {
       if (paused) return;
-      const opacity = getThemeOpacity();
+      frameCount++;
 
-      // Dark trailing fade
-      ctx.fillStyle = 'rgba(5, 8, 22, 0.05)';
+      const { r, g, b, dimA, headA, trailR, trailG, trailB } = getTheme();
+
+      // Soft trail fade matching theme background
+      ctx.fillStyle = `rgba(${trailR},${trailG},${trailB},0.06)`;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+      layers.forEach((layer, li) => {
+        const state = layerState[li];
+        // Slow down back layer: only tick on every Nth frame
+        const tickInterval = Math.round(1 / layer.speedMod);
+        if (frameCount % tickInterval !== 0 && li !== 0) return;
 
-      for (let i = 0; i < drops.length; i++) {
-        const char = Math.random() > 0.5 ? '0' : '1';
-        const x = i * colWidth;
-        const y = drops[i] * colWidth;
+        ctx.font = `${layer.fontSize}px "JetBrains Mono", monospace`;
 
-        // Head character gets a bright highlight
-        if (Math.random() > 0.95) {
-          ctx.fillStyle = `rgba(196, 181, 253, 0.4)`;
-        } else {
-          ctx.fillStyle = `rgba(124, 58, 237, ${opacity})`;
+        const { drops } = state;
+        for (let i = 0; i < drops.length; i++) {
+          if (drops[i] < 0) { drops[i]++; continue; } // delayed start
+
+          const char = Math.random() > 0.5 ? '1' : '0';
+          const x = i * layer.colW;
+          const y = drops[i] * layer.colW;
+
+          // Fade top/bottom edges via opacity
+          const edgeFadeTop = Math.min(1, y / (canvas.height * 0.12));
+          const edgeFadeBottom = Math.min(1, (canvas.height - y) / (canvas.height * 0.12));
+          const edgeFade = Math.min(edgeFadeTop, edgeFadeBottom);
+
+          // Head character: slightly brighter
+          const isHead = drops[i] > 0 && Math.random() > 0.92;
+          const a = (isHead ? headA : dimA * layer.opacityMult) * edgeFade;
+          if (a < 0.005) { drops[i]++; continue; }
+
+          ctx.fillStyle = `rgba(${r},${g},${b},${a})`;
+          ctx.fillText(char, x, y);
+
+          // Reset column when it exits bottom
+          if (y > canvas.height + 20 && Math.random() > 0.97) {
+            drops[i] = Math.floor(Math.random() * -20);
+          } else {
+            drops[i]++;
+          }
         }
-
-        ctx.fillText(char, x, y);
-
-        if (y > canvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
-        } else {
-          drops[i]++;
-        }
-      }
+      });
 
       animId = requestAnimationFrame(draw);
     }
 
     animId = requestAnimationFrame(draw);
 
-    function handleVisibilityChange() {
+    function handleVisibility() {
       if (document.hidden) {
         paused = true;
         if (animId) cancelAnimationFrame(animId);
@@ -106,19 +141,18 @@ export default function BinaryBackground() {
 
     function handleResize() {
       resize();
-      columns = Math.floor(canvas.width / colWidth);
-      if (window.innerWidth < 768) {
-        columns = Math.floor(columns * 0.5);
-      }
-      drops = new Array(columns).fill(1);
+      layers.forEach((layer, li) => {
+        const cols = Math.floor(canvas.width / layer.colW);
+        layerState[li].drops = new Array(cols).fill(0).map(() => Math.floor(Math.random() * -40));
+      });
     }
 
-    document.addEventListener('visibilitychange', handleVisibilityChange);
+    document.addEventListener('visibilitychange', handleVisibility);
     window.addEventListener('resize', handleResize);
 
     return () => {
       if (animId) cancelAnimationFrame(animId);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('resize', handleResize);
     };
   }, []);

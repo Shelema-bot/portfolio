@@ -7,4 +7,15 @@
   pointer-events: none;
   z-index: -1;
   display: block;
+  /* Vignette: fade edges so content areas stay clean */
+  -webkit-mask-image:
+    radial-gradient(ellipse 85% 85% at 50% 50%,
+      black 40%,
+      rgba(0,0,0,0.6) 65%,
+      transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 85% 85% at 50% 50%,
+      black 40%,
+      rgba(0,0,0,0.6) 65%,
+      transparent 100%);
 }

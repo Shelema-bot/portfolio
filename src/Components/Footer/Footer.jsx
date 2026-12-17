@@ -200,7 +200,8 @@ function Footer() {
           className="footer-cta-btn"
           aria-label="Learn with Bedo Academy"
         >
-          🎓 Learn with us
+          <span className="footer-cta-avatar" aria-hidden="true">B</span>
+          Learn with us
         </button>
       </div>
 
