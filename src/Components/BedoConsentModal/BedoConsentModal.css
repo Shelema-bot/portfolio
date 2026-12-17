@@ -1,0 +1,220 @@
+.bedo-consent-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+  background: rgba(5, 8, 22, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.bedo-consent-card {
+  position: relative;
+  background: var(--bg-primary, #0f172a);
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  max-width: 460px;
+  width: 100%;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(124, 58, 237, 0.15),
+    0 0 40px rgba(124, 58, 237, 0.08);
+}
+
+[data-theme="light"] .bedo-consent-card {
+  background: #ffffff;
+  border-color: rgba(124, 58, 237, 0.25);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.12);
+}
+
+/* Header */
+.bedo-consent-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.bedo-consent-logo {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.bedo-consent-title {
+  font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-main, #f8fafc);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+[data-theme="light"] .bedo-consent-title {
+  color: #0f172a;
+}
+
+/* Description */
+.bedo-consent-desc {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-sub, #cbd5e1);
+  margin-bottom: 12px;
+}
+
+.bedo-consent-desc strong {
+  color: var(--text-main, #f8fafc);
+  font-weight: 600;
+}
+
+[data-theme="light"] .bedo-consent-desc {
+  color: #334155;
+}
+
+[data-theme="light"] .bedo-consent-desc strong {
+  color: #0f172a;
+}
+
+/* Info list */
+.bedo-consent-info {
+  background: rgba(124, 58, 237, 0.06);
+  border: 1px solid rgba(124, 58, 237, 0.15);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+[data-theme="light"] .bedo-consent-info {
+  background: rgba(124, 58, 237, 0.04);
+}
+
+.bedo-consent-info-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 13px;
+  color: var(--text-sub, #cbd5e1);
+}
+
+[data-theme="light"] .bedo-consent-info-item {
+  color: #475569;
+}
+
+.bedo-consent-info-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.bedo-dot-green  { background: #10b981; box-shadow: 0 0 6px rgba(16,185,129,0.6); }
+.bedo-dot-purple { background: #a855f7; box-shadow: 0 0 6px rgba(168,85,247,0.6); }
+
+/* Note */
+.bedo-consent-note {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 12px;
+  color: var(--text-muted, #94a3b8);
+  margin-bottom: 24px;
+}
+
+/* Actions */
+.bedo-consent-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.bedo-btn-decline {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle, rgba(148,163,184,0.18));
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+  cursor: pointer;
+}
+
+.bedo-btn-accept {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 24px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #7C3AED 0%, #4C1D95 100%);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(124,58,237,0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bedo-btn-decline {
+    transition: all 0.2s ease;
+  }
+  .bedo-btn-decline:hover {
+    color: var(--text-main, #f8fafc);
+    border-color: var(--text-muted, #94a3b8);
+    background: rgba(148,163,184,0.08);
+  }
+  .bedo-btn-accept {
+    transition: all 0.2s ease;
+  }
+  .bedo-btn-accept:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(124,58,237,0.55);
+  }
+}
+
+/* Close button */
+.bedo-consent-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle, rgba(148,163,184,0.18));
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bedo-consent-close {
+    transition: all 0.2s ease;
+  }
+  .bedo-consent-close:hover {
+    background: rgba(148,163,184,0.1);
+    color: var(--text-main, #f8fafc);
+  }
+}
+
+@media (max-width: 480px) {
+  .bedo-consent-card {
+    padding: 28px 20px 22px;
+  }
+  .bedo-consent-actions {
+    flex-direction: column-reverse;
+  }
+  .bedo-btn-accept,
+  .bedo-btn-decline {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}

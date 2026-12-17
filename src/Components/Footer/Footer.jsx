@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Footer.css";
 import {
@@ -15,17 +16,29 @@ import {
 } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
 import { useConsent } from "../../context/CookieConsentContext";
+import BedoConsentModal, { hasBedoConsent } from "../BedoConsentModal/BedoConsentModal";
 
 function Footer() {
   const { t } = useLanguage();
   const { openPreferences } = useConsent();
+  const [bedoModalOpen, setBedoModalOpen] = useState(false);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  function handleBedoClick(e) {
+    e.preventDefault();
+    if (hasBedoConsent()) {
+      window.open(
+        import.meta.env.VITE_BEDO_ACADEMY_URL || "https://bedo-academy-7unk.vercel.app/",
+        "_blank",
+        "noopener,noreferrer"
+      );
+    } else {
+      setBedoModalOpen(true);
+    }
+  }
 
   return (
     <footer className="footer">
@@ -170,8 +183,7 @@ function Footer() {
             <li>
               <a
                 href="https://bedo-academy-7unk.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
+                onClick={handleBedoClick}
               >
                 🎓 Bedo Academy
               </a>
@@ -183,15 +195,13 @@ function Footer() {
       {/* Learn with us CTA */}
       <div className="footer-cta">
         <p className="footer-cta-text">Want to learn with Ethiopia's finest educators?</p>
-        <a
-          href={import.meta.env.VITE_BEDO_ACADEMY_URL || 'https://bedo-academy-7unk.vercel.app/'}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          onClick={handleBedoClick}
           className="footer-cta-btn"
           aria-label="Learn with Bedo Academy"
         >
           🎓 Learn with us
-        </a>
+        </button>
       </div>
 
       <div className="footer-bottom">
@@ -222,6 +232,12 @@ function Footer() {
           </button>
         </div>
       </div>
+
+      {/* Bedo Academy consent gate */}
+      <BedoConsentModal
+        isOpen={bedoModalOpen}
+        onClose={() => setBedoModalOpen(false)}
+      />
     </footer>
   );
 }
