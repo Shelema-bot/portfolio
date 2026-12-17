@@ -20,11 +20,11 @@ import { useLanguage } from "../../context/LanguageContext";
 import useFetch from "../../hooks/useApi";
 import { SkeletonCard } from "../../Components/Skeleton";
 
-const bedoAcademyBanner   = '/projects/bedo-academy.svg';
-const techElectronicsBanner = '/projects/tech-electronics-ecommerce.svg';
-const smartBotBanner      = '/projects/shelema-smart-bot.svg';
-const portfolioBanner     = '/projects/portfolio.svg';
-const shelemaAutoBanner   = '/projects/shelema-bot.svg';
+const bedoAcademyBanner     = '/projects/bedo-academy.png';
+const techElectronicsBanner = '/projects/tech-electronics-ecommerce.png';
+const smartBotBanner        = '/projects/shelema-smart-bot.png';
+const portfolioBanner       = '/projects/portfolio.png';
+const shelemaAutoBanner     = '/projects/shelema-bot.svg'; // placeholder until banner added
 
 function mapApiProject(p) {
   return {
