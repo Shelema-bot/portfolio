@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" width="1600" height="700">
+  <rect width="1600" height="700" fill="#050816"/>
+  <!-- subtle purple grid lines -->
+  <line x1="0" y1="100" x2="1600" y2="100" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="0" y1="200" x2="1600" y2="200" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="0" y1="300" x2="1600" y2="300" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="0" y1="400" x2="1600" y2="400" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="0" y1="500" x2="1600" y2="500" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="0" y1="600" x2="1600" y2="600" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="200" y1="0" x2="200" y2="700" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="400" y1="0" x2="400" y2="700" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="600" y1="0" x2="600" y2="700" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="800" y1="0" x2="800" y2="700" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="1000" y1="0" x2="1000" y2="700" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="1200" y1="0" x2="1200" y2="700" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <line x1="1400" y1="0" x2="1400" y2="700" stroke="#7C3AED" stroke-width="0.4" opacity="0.15"/>
+  <text x="800" y="320" font-family="sans-serif" font-size="48" font-weight="700" fill="#7C3AED" text-anchor="middle" dominant-baseline="middle">Tech Electronics</text>
+  <text x="800" y="390" font-family="sans-serif" font-size="24" fill="#64748B" text-anchor="middle" dominant-baseline="middle">Replace with electronics/shopping banner</text>
+</svg>

@@ -1,3 +1,11 @@
+## Project banners (TODO)
+Replace placeholder SVGs in /public/projects/ with real photos:
+- bedo-academy.svg → online learning/education scene (1600×700, JPG/WebP under 250KB)
+- shelema-smart-bot.svg → AI/chatbot/neural-network scene
+- portfolio.svg → clean workspace/developer desk
+- tech-electronics-ecommerce.svg → electronics product display
+- shelema-bot.svg → automation/code/circuit board scene
+
 # Changelog
 
 All notable changes to Shelema Ageri's portfolio are documented here.
