@@ -10,6 +10,7 @@ import {
   FaArrowRight,
   FaFileDownload,
   FaMapMarkerAlt,
+  FaTwitter,
 } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
 import profilePhoto from "../../assets/input_file_0.png";
@@ -146,9 +147,10 @@ function Home() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
+              title="GitHub Profile"
               className="contact-pill"
             >
-              <FaGithub /> GitHub
+              <FaGithub />
             </a>
 
             <a
@@ -156,9 +158,10 @@ function Home() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
+              title="LinkedIn Profile"
               className="contact-pill"
             >
-              <FaLinkedin /> LinkedIn
+              <FaLinkedin />
             </a>
 
             <a
@@ -166,23 +169,32 @@ function Home() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Telegram Channel"
+              title="Telegram Channel"
               className="contact-pill"
             >
-              <FaTelegramPlane /> Telegram
+              <FaTelegramPlane />
             </a>
 
             <a
               href={`mailto:${profile?.email || t.hero.email}`}
               aria-label="Send Email"
+              title="Send Email"
               className="contact-pill"
             >
-              <FaEnvelope /> {profile?.email || t.hero.email}
+              <FaEnvelope />
+            </a>
+
+            <a href="https://twitter.com/AgariShele87611" target="_blank" rel="noopener noreferrer"
+               aria-label="Twitter/X @AgariShele87611" title="Twitter/X @AgariShele87611"
+               className="contact-pill">
+              <FaTwitter />
             </a>
 
             <a
               href={`tel:${profile?.phone || t.hero.phone}`}
               aria-label="Call Shelema"
-              className="contact-pill"
+              title="Call Shelema"
+              className="contact-pill location-pill"
             >
               <FaPhoneAlt /> {profile?.phone || t.hero.phone}
             </a>

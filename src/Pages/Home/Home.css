@@ -146,25 +146,36 @@
 .contact-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-muted);
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
-  padding: 8px 14px;
-  border-radius: var(--radius-full);
-  transition: all 0.25s ease;
+  color: var(--text-muted);
+  font-size: 16px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
 }
-
 .contact-pill:hover {
   color: var(--primary);
   border-color: var(--primary);
-  background: var(--bg-card-hover);
+  background: rgba(124,58,237,0.08);
+  box-shadow: 0 0 12px rgba(124,58,237,0.25);
   transform: translateY(-2px);
 }
+[data-theme="light"] .contact-pill:hover {
+  color: #7c3aed;
+  border-color: #7c3aed;
+}
 
+/* Pills that contain text (phone, location) get auto width */
 .location-pill {
+  width: auto;
+  padding: 8px 14px;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
   background: rgba(var(--primary-rgb), 0.08);
   border-color: rgba(var(--primary-rgb), 0.2);
   color: var(--text-sub);
@@ -337,12 +348,6 @@
   color: #334155;
 }
 
-[data-theme="light"] .contact-pill:hover {
-  color: #2563eb;
-  border-color: #7c3aed;
-  background: rgba(124, 58, 237, 0.06);
-}
-
 /* Comprehensive Responsive Breakpoints */
 @media (max-width: 1024px) {
   .home-container {
@@ -419,13 +424,14 @@
   }
 
   .home-contact-strip {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     width: 100%;
+    justify-content: center;
   }
 
   .contact-pill {
-    width: 100%;
-    justify-content: center;
+    width: 40px;
   }
 
   .portrait-avatar-halo {

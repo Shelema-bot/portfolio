@@ -269,6 +269,37 @@
   color: #1DA1F2;
 }
 
+.footer-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-social-list li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--footer-border);
+  font-size: 15px;
+  transition: all 0.2s ease;
+  transform: none;
+}
+
+.footer-social-list li a:hover {
+  background: rgba(124,58,237,0.15);
+  border-color: rgba(124,58,237,0.5);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 14px rgba(124,58,237,0.3);
+  color: #C4B5FD;
+}
+
 .footer-cta {
   text-align: center;
   padding: 24px 24px;

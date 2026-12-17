@@ -15,6 +15,7 @@ import {
   FaPaperPlane,
   FaCopy,
   FaCheck,
+  FaTwitter,
 } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
 
@@ -188,9 +189,10 @@ function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-chip linkedin"
+                aria-label="LinkedIn"
+                title="LinkedIn"
               >
                 <FaLinkedin className="social-chip-icon" />
-                <span className="social-chip-title">LinkedIn</span>
               </a>
 
               <a
@@ -198,9 +200,10 @@ function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-chip telegram"
+                aria-label="Telegram Channel"
+                title="Telegram Channel"
               >
                 <FaTelegramPlane className="social-chip-icon" />
-                <span className="social-chip-title">Telegram Channel</span>
               </a>
 
               <a
@@ -208,9 +211,10 @@ function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-chip telegram-bot"
+                aria-label="Telegram Smart Bot"
+                title="Telegram Smart Bot"
               >
                 <FaTelegram className="social-chip-icon" />
-                <span className="social-chip-title">Smart Bot</span>
               </a>
 
               <a
@@ -218,9 +222,10 @@ function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-chip youtube"
+                aria-label="YouTube"
+                title="YouTube"
               >
                 <FaYoutube className="social-chip-icon" />
-                <span className="social-chip-title">YouTube</span>
               </a>
 
               <a
@@ -228,9 +233,10 @@ function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-chip tiktok"
+                aria-label="TikTok"
+                title="TikTok"
               >
                 <FaTiktok className="social-chip-icon" />
-                <span className="social-chip-title">TikTok</span>
               </a>
 
               <a
@@ -238,9 +244,21 @@ function Contact() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-chip facebook"
+                aria-label="Facebook"
+                title="Facebook"
               >
                 <FaFacebook className="social-chip-icon" />
-                <span className="social-chip-title">Facebook</span>
+              </a>
+
+              <a
+                href="https://twitter.com/AgariShele87611"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-chip twitter"
+                aria-label="Twitter/X @AgariShele87611"
+                title="Twitter/X @AgariShele87611"
+              >
+                <FaTwitter className="social-chip-icon" />
               </a>
             </div>
           </div>

@@ -265,23 +265,24 @@
 }
 
 .social-chips-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
 .social-chip {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   background: var(--bg-secondary);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  color: var(--text-main);
-  font-size: 13px;
-  font-weight: 600;
-  transition: all 0.22s ease;
+  color: var(--text-muted);
+  font-size: 16px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
   text-decoration: none;
 }
 
@@ -291,16 +292,12 @@
   flex-shrink: 0;
 }
 
-.social-chip-title {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .social-chip:hover {
   transform: translateY(-2px);
+  color: var(--primary);
   border-color: var(--primary);
-  background: var(--bg-card-hover);
+  background: rgba(124,58,237,0.08);
+  box-shadow: 0 0 12px rgba(124,58,237,0.25);
 }
 
 .social-chip:hover .social-chip-icon {
@@ -331,6 +328,11 @@
 .social-chip.facebook:hover {
   border-color: #1877f2;
   color: #1877f2;
+}
+
+.social-chip.twitter:hover {
+  border-color: #1DA1F2;
+  color: #1DA1F2;
 }
 
 /* Responsive */
