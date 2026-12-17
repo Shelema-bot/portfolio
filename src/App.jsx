@@ -30,6 +30,8 @@ import AdminProfile from "./Pages/Admin/AdminProfile";
 import AdminMessages from "./Pages/Admin/AdminMessages";
 import ProtectedRoute from "./Components/ProtectedRoute";
 import NotFound from "./Pages/NotFound/NotFound";
+import BinaryBackground from "./Components/BinaryBackground/BinaryBackground";
+import ScrollReveal from "./Components/ScrollReveal/ScrollReveal";
 
 function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -56,18 +58,19 @@ function App() {
                 path="/"
                 element={
                   <div className="portfolio-app">
+                    <BinaryBackground />
                     <ScrollProgress />
                     <Navbar onSearchOpen={() => setIsSearchOpen(true)} />
 
                     <main id="main-content">
                       <Home />
-                      <About />
-                      <Skills />
+                      <ScrollReveal direction="up"><About /></ScrollReveal>
+                      <ScrollReveal direction="up" delay={0.1}><Skills /></ScrollReveal>
                       <div id="work" className="work-anchor" />
-                      <Projects />
-                      <Services />
-                      <Experience />
-                      <Contact />
+                      <ScrollReveal direction="up"><Projects /></ScrollReveal>
+                      <ScrollReveal direction="up" delay={0.1}><Services /></ScrollReveal>
+                      <ScrollReveal direction="up"><Experience /></ScrollReveal>
+                      <ScrollReveal direction="up" delay={0.1}><Contact /></ScrollReveal>
                     </main>
 
                     <Footer />

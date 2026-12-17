@@ -3,7 +3,11 @@
 
 import techstorePreview from "../assets/techstore_preview.jpg";
 import telegramBotPreview from "../assets/telegram_bot_preview.png";
-import bedoAcademyPreview from "../assets/bedo_academy_preview.png";
+import bedoAcademyPreview from "../assets/covers/bedo-academy-cover.svg";
+import techElectronicsCover from "../assets/covers/tech-electronics-cover.svg";
+import smartBotCover from "../assets/covers/smart-bot-cover.svg";
+import portfolioCover from "../assets/covers/portfolio-cover.svg";
+import shelemaAutoCover from "../assets/covers/shelema-bot-cover.svg";
 
 export const projects = [
   {
@@ -20,7 +24,6 @@ export const projects = [
     repoUrl: "https://github.com/Shelema-bot",
     screenshot: bedoAcademyPreview,
     features: [
-      "Live interactive whiteboard classes with real-time teacher-student interaction",
       "Full Ethiopian Ministry of Education curriculum — Grades 1–12 + University CS",
       "Cross-platform: Web browser, Windows desktop app, and Android/iOS mobile app",
       "Low-data mode and offline downloads engineered for Ethiopian internet infrastructure",
@@ -38,10 +41,7 @@ export const projects = [
     category: "Web",
     liveUrl: "https://tech-electronics-ecommerce-frontend.vercel.app/",
     repoUrl: "https://github.com/Shelema-bot/tech-electronics-ecommerce",
-    screenshot: techstorePreview,
-  },
-  {
-    id: "birr-recognition",
+    screenshot: techElectronicsCover,
     title: "Ethiopian Birr Recognition",
     description:
       "Computer vision desktop app for classifying Ethiopian banknote denominations using MobileNetV2 and YOLOv8.",
@@ -62,7 +62,7 @@ export const projects = [
     category: "AI",
     liveUrl: "https://t.me/ShelemaSmartBot",
     repoUrl: "https://github.com/Shelema-bot/shelema-smart-bot",
-    screenshot: telegramBotPreview,
+    screenshot: smartBotCover,
   },
   {
     id: "taskflow",
@@ -74,7 +74,7 @@ export const projects = [
     category: "Web",
     liveUrl: "https://github.com/Shelema-bot",
     repoUrl: "https://github.com/Shelema-bot",
-    screenshot: null,
+    screenshot: portfolioCover,
   },
   {
     id: "payment-api",
@@ -86,7 +86,7 @@ export const projects = [
     category: "Web",
     liveUrl: "https://github.com/Shelema-bot",
     repoUrl: "https://github.com/Shelema-bot",
-    screenshot: null,
+    screenshot: shelemaAutoCover,
   },
 ];
 

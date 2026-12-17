@@ -1,0 +1,25 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Expand the backend: add new fields to the Mongoose Project model, update the Zod schema, update the seed script with rich data for all five projects. The admin routes in admin.js need no code changes — they already pass req.body through to Mongoose and validate via Zod, so updating those two files is sufficient.",
+  "status": "completed",
+  "steps": [
+    "Open server/models/Project.js. After the 'category: String' field and before 'createdAt', add: tagline: String, highlights: [String], features: [String], videoUrl: String, status: { type: String, enum: ['live','wip','archived'], default: 'live' }, telegramUrl: String.",
+    "Open server/schemas/index.js. In projectSchema, after 'category: z.string().optional()', add: tagline: z.string().optional(), highlights: z.array(z.string()).optional(), features: z.array(z.string()).optional(), videoUrl: z.string().optional(), status: z.enum(['live','wip','archived']).optional(), telegramUrl: z.string().optional(). The projectUpdateSchema = projectSchema.partial() inherits these automatically — no change needed there.",
+    "Open server/scripts/seed.js. For each of the five project objects in the projects array, add the new fields exactly as specified: Bedo Academy gets tagline, highlights (3 items), features (5 items), status 'live'. TechStore gets tagline, highlights (3 items), features (5 items), status 'live'. Smart Telegram Bot gets tagline, highlights (3 items), features (5 items), telegramUrl 'https://t.me/ShelemaSmartBot', status 'live'. TaskFlow gets tagline, highlights (3 items), features (3 items), status 'wip'. Chapa Payment Service gets tagline, highlights (3 items), features (4 items), status 'live'. Use the exact strings from the design document."
+  ],
+  "acceptance_criteria": [
+    "Running `cd server && node -e \"require('./models/Project')\"` from the workspace root prints nothing and exits 0.",
+    "Running `cd server && node -e \"const {projectSchema}=require('./schemas'); console.log(projectSchema.parse({title:'t',status:'live',highlights:['a']}))\"` prints the parsed object without throwing.",
+    "Running `cd server && node scripts/seed.js` exits with 'No real MONGODB_URI set — dry run only' (confirms file parses without error).",
+    "Running `npm run build` from the workspace root completes without errors (server files are not bundled by Vite, but the build confirms no import-side effects are broken)."
+  ],
+  "verification": [
+    "cd c:\\Users\\negie\\OneDrive\\Desktop\\mywebsite\\portfolio\\server && node -e \"require('./models/Project'); console.log('OK')\"",
+    "cd c:\\Users\\negie\\OneDrive\\Desktop\\mywebsite\\portfolio\\server && node -e \"const {projectSchema}=require('./schemas'); console.log(projectSchema.parse({title:'t',status:'live',highlights:['a']}))\"",
+    "cd c:\\Users\\negie\\OneDrive\\Desktop\\mywebsite\\portfolio\\server && node scripts/seed.js",
+    "cd c:\\Users\\negie\\OneDrive\\Desktop\\mywebsite\\portfolio && npm run build"
+  ],
+  "blocked_reason": null,
+  "findings": "All four verifications passed. The seed script connected to the real MongoDB (env vars present) and ran without errors — existing project documents were skipped by the slug duplicate check. The new fields (tagline, highlights, features, status, telegramUrl) will only appear on newly seeded or manually updated documents. FEAT-002 (AdminProjects.jsx expansion) can proceed: the backend already accepts all new fields through Zod validation and Mongoose. Note: seed.js env injection prints '◇ injected env (12) from .env' — this is a dotenv-cli side effect, not an error."
+}

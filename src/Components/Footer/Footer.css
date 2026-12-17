@@ -265,6 +265,56 @@
   color: #3b82f6;
 }
 
+.icon-twitter {
+  color: #1DA1F2;
+}
+
+.footer-cta {
+  text-align: center;
+  padding: 32px 24px;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 24px;
+}
+
+.footer-cta-text {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.footer-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #7C3AED 0%, #4C1D95 100%);
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+  transition: all 0.3s ease;
+  animation: cta-glow 2s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(124,58,237,0.6);
+  }
+
+  @keyframes cta-glow {
+    from { box-shadow: 0 4px 20px rgba(124,58,237,0.4); }
+    to   { box-shadow: 0 4px 30px rgba(124,58,237,0.7), 0 0 60px rgba(196,181,253,0.2); }
+  }
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .footer-top {

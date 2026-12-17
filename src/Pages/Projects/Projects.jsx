@@ -25,7 +25,11 @@ import {
 import { useLanguage } from "../../context/LanguageContext";
 import techstorePreview from "../../assets/techstore_preview.jpg";
 import telegramBotPreview from "../../assets/telegram_bot_preview.png";
-import bedoAcademyPreview from "../../assets/bedo_academy_preview.png";
+import bedoAcademyPreview from "../../assets/covers/bedo-academy-cover.svg";
+import techElectronicsCover from "../../assets/covers/tech-electronics-cover.svg";
+import smartBotCover from "../../assets/covers/smart-bot-cover.svg";
+import portfolioCover from "../../assets/covers/portfolio-cover.svg";
+import shelemaAutoCover from "../../assets/covers/shelema-bot-cover.svg";
 import useFetch from "../../hooks/useApi";
 import { SkeletonCard } from "../../Components/Skeleton";
 
@@ -73,7 +77,6 @@ function Projects({ hideHeader = false }) {
       category: "fullstack",
       featured: true,
       image: bedoAcademyPreview,
-      label: t.projects.bedo?.badge || "EdTech Platform",
       tagline: t.projects.bedo?.tagline || "Cross-Platform EdTech for Ethiopian Students — Web, Desktop & Mobile",
       description: t.projects.bedo?.description || "Full-scale EdTech platform delivering live interactive whiteboard classes to Ethiopian students across all grades (1–12) and university Computer Science. Built as a web app, Windows desktop app, and Android/iOS mobile app.",
       hasVideo: false,
@@ -106,7 +109,7 @@ function Projects({ hideHeader = false }) {
       title: t.projects.project1.title,
       category: "fullstack",
       featured: true,
-      image: techstorePreview,
+      image: techElectronicsCover,
       label: t.projects.project1.badge,
       tagline: t.projects.project1.tagline,
       description: t.projects.project1.description,
@@ -141,7 +144,7 @@ function Projects({ hideHeader = false }) {
       title: t.projects.project2.title,
       category: "backend",
       featured: true,
-      image: telegramBotPreview,
+      image: smartBotCover,
       label: t.projects.project2.badge,
       tagline: t.projects.project2.tagline,
       description: t.projects.project2.description,
@@ -173,6 +176,7 @@ function Projects({ hideHeader = false }) {
       title: t.projects.project3.title,
       category: "frontend",
       featured: false,
+      image: portfolioCover,
       label: t.projects.project3.badge,
       tagline: t.projects.project3.tagline,
       description: t.projects.project3.description,
@@ -193,6 +197,7 @@ function Projects({ hideHeader = false }) {
       title: t.projects.project4.title,
       category: "backend",
       featured: false,
+      image: shelemaAutoCover,
       label: t.projects.project4.badge,
       tagline: t.projects.project4.tagline,
       description: t.projects.project4.description,

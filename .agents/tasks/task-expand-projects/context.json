@@ -1,0 +1,24 @@
+{
+  "project_type": "Vite + React 19 SPA (frontend) + Express/MongoDB server (backend) in one monorepo",
+  "language": "JavaScript (JSX on frontend, CommonJS on server)",
+  "build_system": "Vite 8 for frontend (npm run build), no separate server build step — server runs with node directly. Frontend root: c:\\Users\\negie\\OneDrive\\Desktop\\mywebsite\\portfolio. Server root: c:\\Users\\negie\\OneDrive\\Desktop\\mywebsite\\portfolio\\server",
+  "test_framework": "Vitest (npm run test). No existing tests for the files being changed.",
+  "build_command": "npm run build",
+  "test_command": "npm run test",
+  "verification_instructions": "1. Run `npm run build` from the workspace root — Vite must complete with no errors. 2. For server-only changes, run `cd server && node -e \"require('./models/Project')\"` (or the relevant require) to confirm the file parses without error. 3. For the seed script dry-run: `cd server && node scripts/seed.js` — exits with 'No real MONGODB_URI set — dry run only' because the guard fires before any DB call.",
+  "snapshot_or_generated_files": null,
+  "environment_constraints": "Windows/PowerShell workspace. Do NOT start the dev server. Do NOT push to git. All file writes must use absolute paths under c:\\Users\\negie\\OneDrive\\Desktop\\mywebsite\\portfolio.",
+  "contribution_requirements": "No AGENTS.md found. Follow existing code style: single-quote strings in JS, no TypeScript, JSX in .jsx files, CommonJS require() on the server.",
+  "key_patterns": "Server model: mongoose.Schema with flat fields, no timestamps plugin (manual createdAt). Zod schemas: projectSchema with .partial() for update. Admin route: validate(projectSchema) middleware on POST, validate(projectUpdateSchema) on PUT. AdminProjects form: controlled EMPTY_FORM state object; openEdit() maps all fields; tag input uses Enter/comma to push to array. Projects.jsx: hardcodedProjects array merged with apiProjects via slug match; features are {icon: JSX, text: string} objects; highlights and status are new fields added per this task.",
+  "relevant_files": [
+    "server/models/Project.js",
+    "server/schemas/index.js",
+    "server/routes/admin.js",
+    "server/scripts/seed.js",
+    "src/Pages/Admin/AdminProjects.jsx",
+    "src/Pages/Admin/Admin.css",
+    "src/Pages/Projects/Projects.jsx",
+    "src/Pages/Projects/Projects.css"
+  ],
+  "directory_structure": "portfolio/ — Vite SPA root (package.json, vite.config, src/). portfolio/server/ — Express server (models/, routes/, schemas/, scripts/, middleware/). portfolio/src/Pages/Admin/ — admin panel pages. portfolio/src/Pages/Projects/ — public projects page. portfolio/.agents/tasks/ — workflow artifacts (never committed)."
+}

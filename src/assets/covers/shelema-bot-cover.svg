@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050816"/>
+      <stop offset="100%" style="stop-color:#0d0b2a"/>
+    </linearGradient>
+    <linearGradient id="hdr5" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#7C3AED"/>
+      <stop offset="100%" style="stop-color:#4C1D95"/>
+    </linearGradient>
+    <clipPath id="r5"><rect width="800" height="450" rx="12" ry="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#r5)">
+    <rect width="800" height="450" fill="url(#bg5)"/>
+
+    <!-- Header -->
+    <rect x="0" y="0" width="800" height="78" fill="url(#hdr5)"/>
+    <rect x="0" y="76" width="800" height="2" fill="rgba(196,181,253,0.4)"/>
+
+    <!-- Gear icon in header -->
+    <g transform="translate(44, 14)">
+      <circle cx="26" cy="26" r="10" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2.5"/>
+      <circle cx="26" cy="26" r="4" fill="rgba(255,255,255,0.9)"/>
+      <!-- Gear teeth -->
+      <rect x="23" y="12" width="6" height="6" rx="1" fill="rgba(255,255,255,0.9)" transform="rotate(0 26 26)"/>
+      <rect x="23" y="12" width="6" height="6" rx="1" fill="rgba(255,255,255,0.9)" transform="rotate(45 26 26)"/>
+      <rect x="23" y="12" width="6" height="6" rx="1" fill="rgba(255,255,255,0.9)" transform="rotate(90 26 26)"/>
+      <rect x="23" y="12" width="6" height="6" rx="1" fill="rgba(255,255,255,0.9)" transform="rotate(135 26 26)"/>
+      <rect x="23" y="12" width="6" height="6" rx="1" fill="rgba(255,255,255,0.9)" transform="rotate(180 26 26)"/>
+      <rect x="23" y="12" width="6" height="6" rx="1" fill="rgba(255,255,255,0.9)" transform="rotate(225 26 26)"/>
+      <rect x="23" y="12" width="6" height="6" rx="1" fill="rgba(255,255,255,0.9)" transform="rotate(270 26 26)"/>
+      <rect x="23" y="12" width="6" height="6" rx="1" fill="rgba(255,255,255,0.9)" transform="rotate(315 26 26)"/>
+    </g>
+    <text x="112" y="48" font-family="'JetBrains Mono', monospace" font-size="26" font-weight="800" fill="#ffffff">Shelema Bot</text>
+    <text x="112" y="66" font-family="monospace" font-size="12" fill="rgba(196,181,253,0.8)">Automation · Telegram Bot · Command Flow</text>
+
+    <!-- Terminal window -->
+    <rect x="48" y="106" width="460" height="300" rx="10" fill="rgba(5,5,15,0.97)" stroke="rgba(124,58,237,0.5)" stroke-width="1.5"/>
+    <rect x="48" y="106" width="460" height="36" rx="10" fill="rgba(20,15,50,0.95)"/>
+    <rect x="48" y="126" width="460" height="16" fill="rgba(20,15,50,0.95)"/>
+    <circle cx="68" cy="124" r="6" fill="#ef4444"/>
+    <circle cx="86" cy="124" r="6" fill="#f59e0b"/>
+    <circle cx="104" cy="124" r="6" fill="#10b981"/>
+    <text x="192" y="128" font-family="monospace" font-size="10" fill="rgba(196,181,253,0.5)">shelema-bot — bash — 80×24</text>
+
+    <!-- Terminal content -->
+    <text x="66" y="162" font-family="'JetBrains Mono', monospace" font-size="11" fill="#34d399">$ node bot.js --webhook production</text>
+    <text x="66" y="180" font-family="'JetBrains Mono', monospace" font-size="11" fill="rgba(196,181,253,0.7)">[INFO] Shelema Bot v2.4.0 starting...</text>
+    <text x="66" y="198" font-family="'JetBrains Mono', monospace" font-size="11" fill="rgba(196,181,253,0.7)">[INFO] Connecting to MongoDB Atlas...</text>
+    <text x="66" y="216" font-family="'JetBrains Mono', monospace" font-size="11" fill="#34d399">[OK]   Database connected successfully</text>
+    <text x="66" y="234" font-family="'JetBrains Mono', monospace" font-size="11" fill="rgba(196,181,253,0.7)">[INFO] Registering webhook on Render...</text>
+    <text x="66" y="252" font-family="'JetBrains Mono', monospace" font-size="11" fill="#34d399">[OK]   Webhook active: /api/bot/webhook</text>
+    <text x="66" y="270" font-family="'JetBrains Mono', monospace" font-size="11" fill="#7dd3fc">[CMD]  /start → Welcome flow activated</text>
+    <text x="66" y="288" font-family="'JetBrains Mono', monospace" font-size="11" fill="#7dd3fc">[CMD]  /help  → Command list dispatched</text>
+    <text x="66" y="306" font-family="'JetBrains Mono', monospace" font-size="11" fill="#f9a8d4">[BOT]  Sending daily schedule digest...</text>
+    <text x="66" y="324" font-family="'JetBrains Mono', monospace" font-size="11" fill="#34d399">[OK]   1,247 messages delivered</text>
+    <text x="66" y="342" font-family="'JetBrains Mono', monospace" font-size="11" fill="rgba(196,181,253,0.4)">─────────────────────────────────</text>
+    <text x="66" y="360" font-family="'JetBrains Mono', monospace" font-size="11" fill="#34d399">$ <text fill="rgba(196,181,253,0.7)">Bot is running. Press Ctrl+C to stop.</text></text>
+    <text x="66" y="378" font-family="'JetBrains Mono', monospace" font-size="11" fill="rgba(196,181,253,0.4)">|</text>
+
+    <!-- Flow diagram on right -->
+    <rect x="544" y="106" width="210" height="300" rx="10" fill="rgba(10,8,30,0.9)" stroke="rgba(124,58,237,0.3)" stroke-width="1"/>
+    <text x="564" y="136" font-family="monospace" font-size="11" fill="rgba(196,181,253,0.7)" font-weight="700">COMMAND FLOW</text>
+    <line x1="564" y1="146" x2="734" y2="146" stroke="rgba(124,58,237,0.2)" stroke-width="1"/>
+
+    <!-- Flow node 1 -->
+    <rect x="586" y="156" width="120" height="26" rx="6" fill="rgba(124,58,237,0.4)" stroke="rgba(196,181,253,0.3)" stroke-width="1"/>
+    <text x="610" y="174" font-family="monospace" font-size="10" fill="#ffffff">User Message</text>
+
+    <line x1="646" y1="182" x2="646" y2="198" stroke="rgba(124,58,237,0.6)" stroke-width="1.5"/>
+    <polygon points="641,195 651,195 646,202" fill="rgba(124,58,237,0.6)"/>
+
+    <!-- Flow node 2 -->
+    <rect x="586" y="202" width="120" height="26" rx="6" fill="rgba(76,29,149,0.6)" stroke="rgba(196,181,253,0.3)" stroke-width="1"/>
+    <text x="610" y="220" font-family="monospace" font-size="10" fill="rgba(196,181,253,0.9)">Parse Command</text>
+
+    <line x1="646" y1="228" x2="646" y2="244" stroke="rgba(124,58,237,0.6)" stroke-width="1.5"/>
+    <polygon points="641,241 651,241 646,248" fill="rgba(124,58,237,0.6)"/>
+
+    <!-- Flow node 3 -->
+    <rect x="586" y="248" width="120" height="26" rx="6" fill="rgba(76,29,149,0.6)" stroke="rgba(196,181,253,0.3)" stroke-width="1"/>
+    <text x="606" y="266" font-family="monospace" font-size="10" fill="rgba(196,181,253,0.9)">Fetch MongoDB</text>
+
+    <line x1="646" y1="274" x2="646" y2="290" stroke="rgba(124,58,237,0.6)" stroke-width="1.5"/>
+    <polygon points="641,287 651,287 646,294" fill="rgba(124,58,237,0.6)"/>
+
+    <!-- Flow node 4 -->
+    <rect x="586" y="294" width="120" height="26" rx="6" fill="rgba(124,58,237,0.4)" stroke="rgba(196,181,253,0.3)" stroke-width="1"/>
+    <text x="610" y="312" font-family="monospace" font-size="10" fill="#ffffff">Send Reply</text>
+
+    <line x1="564" y1="338" x2="734" y2="338" stroke="rgba(124,58,237,0.2)" stroke-width="1"/>
+    <text x="564" y="358" font-family="monospace" font-size="10" fill="rgba(196,181,253,0.5)">Node.js · Express.js</text>
+    <text x="564" y="374" font-family="monospace" font-size="10" fill="rgba(196,181,253,0.5)">Telegram Bot API</text>
+    <text x="564" y="390" font-family="monospace" font-size="10" fill="#7C3AED" font-weight="700">Render · MongoDB Atlas</text>
+  </g>
+</svg>

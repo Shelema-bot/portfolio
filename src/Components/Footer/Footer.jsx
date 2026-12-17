@@ -11,6 +11,7 @@ import {
   FaEnvelope,
   FaPhoneAlt,
   FaArrowUp,
+  FaTwitter,
 } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
 import { useConsent } from "../../context/CookieConsentContext";
@@ -126,6 +127,11 @@ function Footer() {
                 <FaFacebook className="icon-facebook" /> Facebook
               </a>
             </li>
+            <li>
+              <a href="https://twitter.com/AgariShele87611" target="_blank" rel="noopener noreferrer" aria-label="Follow on Twitter/X">
+                <FaTwitter className="icon-twitter" /> Twitter / X
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -172,6 +178,20 @@ function Footer() {
             </li>
           </ul>
         </div>
+      </div>
+
+      {/* Learn with us CTA */}
+      <div className="footer-cta">
+        <p className="footer-cta-text">Want to learn with Ethiopia's finest educators?</p>
+        <a
+          href={import.meta.env.VITE_BEDO_ACADEMY_URL || 'https://bedo-academy-7unk.vercel.app/'}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="footer-cta-btn"
+          aria-label="Learn with Bedo Academy"
+        >
+          🎓 Learn with us
+        </a>
       </div>
 
       <div className="footer-bottom">
