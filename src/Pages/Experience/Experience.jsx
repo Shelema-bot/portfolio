@@ -19,15 +19,36 @@ function Experience() {
 
   const { data: apiExp, loading: expLoading, error: expError } = useFetch('/experience');
 
-  // Build data from API if available, otherwise fall back to translations
-  const workItems = (apiExp && !expError && Array.isArray(apiExp?.work))
-    ? apiExp.work
+  // Build data from API flat array if available, otherwise fall back to translations
+  const workItems = (apiExp && !expError && Array.isArray(apiExp))
+    ? apiExp.filter(e => e.type === 'work').map(e => ({
+        role: e.title,
+        company: e.organization,
+        type: e.location || '',
+        location: e.location || '',
+        period: e.startDate + (e.current ? ' – Present' : (e.endDate ? ' – ' + e.endDate : '')),
+        responsibilities: e.description ? [e.description] : [],
+        technologies: e.technologies || [],
+      }))
     : t.experience.workItems;
-  const educationItems = (apiExp && !expError && Array.isArray(apiExp?.education))
-    ? apiExp.education
+  const educationItems = (apiExp && !expError && Array.isArray(apiExp))
+    ? apiExp.filter(e => e.type === 'education').map(e => ({
+        degree: e.title,
+        institution: e.organization,
+        period: e.startDate + (e.endDate ? ' – ' + e.endDate : ''),
+        location: e.location || '',
+        standing: '',
+        description: e.description || '',
+        courses: e.technologies || [],
+      }))
     : t.experience.educationItems;
-  const awardsItems = (apiExp && !expError && Array.isArray(apiExp?.awards))
-    ? apiExp.awards
+  const awardsItems = (apiExp && !expError && Array.isArray(apiExp))
+    ? apiExp.filter(e => e.type === 'award').map(e => ({
+        title: e.title,
+        issuer: e.organization,
+        period: e.startDate || '',
+        description: e.description || '',
+      }))
     : t.experience.awardsItems;
 
   return (
@@ -92,7 +113,7 @@ function Experience() {
               </div>
 
               <div className="timeline-items">
-                {t.experience.workItems.map((item, index) => (
+                {workItems.map((item, index) => (
                   <div key={index} className="timeline-card glass-card">
                     <div className="timeline-card-header">
                       <div>
@@ -150,7 +171,7 @@ function Experience() {
               </div>
 
               <div className="timeline-items">
-                {t.experience.educationItems.map((edu, index) => (
+                {educationItems.map((edu, index) => (
                   <div key={index} className="timeline-card glass-card">
                     <div className="timeline-card-header">
                       <div>
@@ -204,7 +225,7 @@ function Experience() {
               </div>
 
               <div className="timeline-items">
-                {t.experience.awardsItems.map((award, index) => (
+                {awardsItems.map((award, index) => (
                   <div key={index} className="timeline-card glass-card award-card">
                     <div className="timeline-card-header">
                       <div>

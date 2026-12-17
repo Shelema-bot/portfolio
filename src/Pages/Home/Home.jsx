@@ -124,9 +124,9 @@ function Home() {
             </a>
 
             <a
-              href={cvPdf}
+              href={profile?.resumeUrl || cvPdf}
               download="Shelema_Ageri_CV.pdf"
-              onClick={handleDownloadCV}
+              onClick={!profile?.resumeUrl ? handleDownloadCV : undefined}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-secondary"
@@ -142,7 +142,7 @@ function Home() {
           {/* Direct Professional Channels & Socials */}
           <div className="home-contact-strip">
             <a
-              href="https://github.com/Shelema-bot"
+              href={profile?.socials?.github || "https://github.com/Shelema-bot"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
@@ -152,7 +152,7 @@ function Home() {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/shelema-agari-72aa40444/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B9CskwHofQQ%2BfhdreaeLRiw%3D%3D"
+              href={profile?.socials?.linkedin || "https://www.linkedin.com/in/shelema-agari-72aa40444/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B9CskwHofQQ%2BfhdreaeLRiw%3D%3D"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
@@ -162,7 +162,7 @@ function Home() {
             </a>
 
             <a
-              href="https://t.me/ijoolleeortodoksii"
+              href={profile?.socials?.telegram || "https://t.me/ijoolleeortodoksii"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Telegram Channel"
@@ -172,19 +172,19 @@ function Home() {
             </a>
 
             <a
-              href="mailto:shelemaagari@gmail.com"
+              href={`mailto:${profile?.email || t.hero.email}`}
               aria-label="Send Email"
               className="contact-pill"
             >
-              <FaEnvelope /> shelemaagari@gmail.com
+              <FaEnvelope /> {profile?.email || t.hero.email}
             </a>
 
             <a
-              href="tel:0974007772"
+              href={`tel:${profile?.phone || t.hero.phone}`}
               aria-label="Call Shelema"
               className="contact-pill"
             >
-              <FaPhoneAlt /> 0974007772
+              <FaPhoneAlt /> {profile?.phone || t.hero.phone}
             </a>
 
             <span className="contact-pill location-pill">
@@ -216,7 +216,7 @@ function Home() {
             </div>
             <div className="portrait-caption">
               <span className="caption-name">{profile?.name || t.hero.name}</span>
-              <span className="caption-role">Full Stack MERN Developer</span>
+              <span className="caption-role">{profile?.title || "Full Stack MERN Developer"}</span>
             </div>
           </motion.div>
         </motion.div>
