@@ -19,7 +19,7 @@
   <!-- Divider -->
   <rect x="100" y="420" width="80" height="4" rx="2" fill="#7C3AED"/>
   <!-- URL -->
-  <text x="100" y="470" font-family="system-ui, sans-serif" font-size="20" fill="#C4B5FD" opacity="0.7">shelema-ageri-portfolio-versio-1.vercel.app</text>
+  <text x="100" y="470" font-family="system-ui, sans-serif" font-size="20" fill="#C4B5FD" opacity="0.7">shelemaageri.vercel.app</text>
   <!-- University -->
   <text x="100" y="510" font-family="system-ui, sans-serif" font-size="18" fill="#A78BFA" opacity="0.6">Haramaya University, Ethiopia</text>
 </svg>

@@ -19,7 +19,7 @@ const svg = `
   <!-- Subtitle -->
   <text x="${width/2}" y="360" font-family="sans-serif" font-size="36" font-weight="500" fill="#7C3AED" text-anchor="middle">Full-Stack Developer | Computer Vision &amp; AI</text>
   <!-- URL -->
-  <text x="${width/2}" y="460" font-family="sans-serif" font-size="22" fill="#64748b" text-anchor="middle">shelema-ageri-portfolio-versio-1.vercel.app</text>
+  <text x="${width/2}" y="460" font-family="sans-serif" font-size="22" fill="#64748b" text-anchor="middle">shelemaageri.vercel.app</text>
 </svg>
 `;
 

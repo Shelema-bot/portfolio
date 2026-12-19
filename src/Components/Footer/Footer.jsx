@@ -124,11 +124,11 @@ function Footer() {
             </li>
             <li>
               <a
-                href="https://shelema-ageri-portfolio-versio-1.vercel.app/"
+                href="https://shelemaageri.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                🌐 shelema-ageri-portfolio-versio-1.vercel.app
+                🌐 shelemaageri.vercel.app
               </a>
             </li>
             <li>

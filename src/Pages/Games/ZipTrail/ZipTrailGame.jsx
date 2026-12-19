@@ -421,7 +421,7 @@ export default function ZipTrailGame() {
   const handleShare = () => {
     if (!puzzle) return;
     const emoji = buildEmojiShare(playerPath, puzzle.grid, puzzle.size);
-    const text = `Zip Trail ${puzzle.size}×${puzzle.size} (${difficulty})\n⏱ ${formatTime(timerMs)}\n\n${emoji}\n\nhttps://shelema-ageri-portfolio-versio-1.vercel.app/games/zip-trail`;
+    const text = `Zip Trail ${puzzle.size}×${puzzle.size} (${difficulty})\n⏱ ${formatTime(timerMs)}\n\n${emoji}\n\nhttps://shelemaageri.vercel.app/games/zip-trail`;
     navigator.clipboard
       .writeText(text)
       .then(() => setShareMsg("Copied to clipboard!"))

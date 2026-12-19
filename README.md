@@ -2,7 +2,7 @@
 
 A dynamic full-stack developer portfolio with a secure admin panel for content management.
 
-**Live URL:** https://shelema-ageri-portfolio-versio-1.vercel.app
+**Live URL:** https://shelemaageri.vercel.app
 
 ## Tech Stack
 
