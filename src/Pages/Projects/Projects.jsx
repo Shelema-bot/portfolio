@@ -20,11 +20,11 @@ import { useLanguage } from "../../context/LanguageContext";
 import useFetch from "../../hooks/useApi";
 import { SkeletonCard } from "../../Components/Skeleton";
 
-const bedoAcademyBanner     = '/projects/bedo-academy.png';
-const techElectronicsBanner = '/projects/tech-electronics-ecommerce.png';
-const smartBotBanner        = '/projects/shelema-smart-bot.png';
-const portfolioBanner       = '/projects/portfolio.png';
-const shelemaAutoBanner     = '/projects/shelema-bot.png'; // drop shelema-bot.png into public/projects/ to activate
+const bedoAcademyBanner     = '/projects/bedo-academy.webp';
+const techElectronicsBanner = '/projects/tech-electronics-ecommerce.webp';
+const smartBotBanner        = '/projects/shelema-smart-bot.webp';
+const portfolioBanner       = '/projects/portfolio.webp';
+const shelemaAutoBanner     = '/projects/shelema-bot.webp';
 
 function mapApiProject(p) {
   return {
@@ -264,7 +264,7 @@ function Projects({ hideHeader = false }) {
             <div className="project-banner-wrap">
               <img
                 src={project.image}
-                alt={`${project.title} project banner`}
+                alt={project.tagline ? `${project.title} — ${project.tagline}` : `${project.title} web application preview by Shelema Ageri`}
                 className="project-banner-img"
                 loading="lazy"
                 decoding="async"
@@ -377,7 +377,9 @@ function Projects({ hideHeader = false }) {
                   <div className="modal-preview-image-box">
                     <img
                       src={activeModalProject.image}
-                      alt={activeModalProject.title}
+                      alt={`${activeModalProject.title} application screenshot by Shelema Ageri`}
+                      loading="lazy"
+                      decoding="async"
                       className="modal-preview-img"
                     />
                   </div>

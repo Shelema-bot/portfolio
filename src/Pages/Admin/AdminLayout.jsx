@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAdminAuth } from '../../context/AdminAuthContext';
+import { useDocumentSEO } from '../../hooks/useDocumentSEO';
 import {
   FaTachometerAlt, FaProjectDiagram, FaStar, FaBriefcase,
   FaUser, FaEnvelope, FaSignOutAlt, FaBars, FaTimes
@@ -17,6 +18,12 @@ const NAV_LINKS = [
 ];
 
 export default function AdminLayout() {
+  useDocumentSEO({
+    title: 'Admin Panel | Shelema Dev',
+    description: 'Private admin panel.',
+    path: '/admin',
+    robots: 'noindex, nofollow',
+  });
   const { admin, logout } = useAdminAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 

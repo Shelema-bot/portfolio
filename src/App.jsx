@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "./context/ThemeContext";
 import { LanguageProvider } from "./context/LanguageContext";
@@ -18,20 +18,22 @@ import ScrollProgress from "./Components/ScrollProgress/ScrollProgress";
 import SearchModal from "./Components/SearchModal/SearchModal";
 import CookieBanner from "./Components/CookieConsent/CookieConsent";
 import CookiePreferencesModal from "./Components/CookieConsent/CookiePreferencesModal";
-import ZipTrail from "./Pages/Games/ZipTrail/ZipTrail";
-import Privacy from "./Pages/Privacy/Privacy";
-import AdminLogin from "./Pages/Admin/AdminLogin";
-import AdminLayout from "./Pages/Admin/AdminLayout";
-import AdminDashboard from "./Pages/Admin/AdminDashboard";
-import AdminProjects from "./Pages/Admin/AdminProjects";
-import AdminSkills from "./Pages/Admin/AdminSkills";
-import AdminExperience from "./Pages/Admin/AdminExperience";
-import AdminProfile from "./Pages/Admin/AdminProfile";
-import AdminMessages from "./Pages/Admin/AdminMessages";
 import ProtectedRoute from "./Components/ProtectedRoute";
-import NotFound from "./Pages/NotFound/NotFound";
 import BinaryBackground from "./Components/BinaryBackground/BinaryBackground";
 import ScrollReveal from "./Components/ScrollReveal/ScrollReveal";
+
+// Lazy-load secondary and private routes to reduce initial bundle size on /
+const ZipTrail = lazy(() => import("./Pages/Games/ZipTrail/ZipTrail"));
+const Privacy = lazy(() => import("./Pages/Privacy/Privacy"));
+const NotFound = lazy(() => import("./Pages/NotFound/NotFound"));
+const AdminLogin = lazy(() => import("./Pages/Admin/AdminLogin"));
+const AdminLayout = lazy(() => import("./Pages/Admin/AdminLayout"));
+const AdminDashboard = lazy(() => import("./Pages/Admin/AdminDashboard"));
+const AdminProjects = lazy(() => import("./Pages/Admin/AdminProjects"));
+const AdminSkills = lazy(() => import("./Pages/Admin/AdminSkills"));
+const AdminExperience = lazy(() => import("./Pages/Admin/AdminExperience"));
+const AdminProfile = lazy(() => import("./Pages/Admin/AdminProfile"));
+const AdminMessages = lazy(() => import("./Pages/Admin/AdminMessages"));
 
 function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -53,6 +55,7 @@ function App() {
             <CookieBanner />
             <CookiePreferencesModal />
 
+            <Suspense fallback={<div style={{ minHeight: "100vh" }} aria-busy="true" />}>
             <Routes>
               <Route
                 path="/"
@@ -97,6 +100,7 @@ function App() {
               </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>
+            </Suspense>
           </LanguageProvider>
         </ThemeProvider>
       </CookieConsentProvider>

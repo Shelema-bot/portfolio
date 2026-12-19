@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Footer.css";
 import {
   FaGithub,
@@ -22,6 +22,16 @@ function Footer() {
   const { t } = useLanguage();
   const { openPreferences } = useConsent();
   const [bedoModalOpen, setBedoModalOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
+  const sectionHref = (hash) => (isHome ? hash : `/${hash}`);
+  const handleSectionClick = (hash) => (e) => {
+    if (!isHome) {
+      e.preventDefault();
+      navigate(`/${hash}`);
+    }
+  };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -44,7 +54,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer-top">
         <div className="footer-brand">
-          <a href="#home" className="footer-logo">
+          <a href={sectionHref("#home")} onClick={handleSectionClick("#home")} className="footer-logo">
             <span className="bracket">&lt;</span>
             <span className="name">Shelema</span>
             <span className="dot">.</span>
@@ -59,22 +69,25 @@ function Footer() {
         </div>
 
         <div className="footer-links-group">
-          <h4>{t.footer.quickLinks}</h4>
+          <h2>{t.footer.quickLinks}</h2>
           <ul>
             <li>
-              <a href="#home">{t.nav.home}</a>
+              <a href={sectionHref("#home")} onClick={handleSectionClick("#home")}>{t.nav.home}</a>
             </li>
             <li>
-              <a href="#about">{t.nav.about}</a>
+              <a href={sectionHref("#about")} onClick={handleSectionClick("#about")}>{t.nav.about}</a>
             </li>
             <li>
-              <a href="#skills">{t.nav.skills}</a>
+              <a href={sectionHref("#skills")} onClick={handleSectionClick("#skills")}>{t.nav.skills}</a>
             </li>
             <li>
-              <a href="#work">{t.nav.work || "Work & Projects"}</a>
+              <a href={sectionHref("#work")} onClick={handleSectionClick("#work")}>{t.nav.work || "Work & Projects"}</a>
             </li>
             <li>
-              <a href="#contact">{t.nav.contact}</a>
+              <a href={sectionHref("#contact")} onClick={handleSectionClick("#contact")}>{t.nav.contact}</a>
+            </li>
+            <li>
+              <Link to="/games/zip-trail">Zip Trail Game</Link>
             </li>
             <li>
               <Link to="/privacy">{t.footer.privacyPolicy || "Privacy Policy"}</Link>
@@ -84,13 +97,13 @@ function Footer() {
 
         {/* Follow Us / Social Media — horizontal 2-row grid */}
         <div className="footer-links-group">
-          <h4>{t.footer.followUs || "Follow Us"}</h4>
+          <h2>{t.footer.followUs || "Follow Us"}</h2>
           <div className="footer-social-grid">
-            <a href="https://www.linkedin.com/in/shelema-agari-72aa40444/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B9CskwHofQQ%2BfhdreaeLRiw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><FaLinkedin className="icon-linkedin" /></a>
+            <a href="https://www.linkedin.com/in/shelema-agari-72aa40444/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><FaLinkedin className="icon-linkedin" /></a>
             <a href="https://github.com/Shelema-bot" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><FaGithub className="icon-github" /></a>
             <a href="https://t.me/ijoolleeortodoksii" target="_blank" rel="noopener noreferrer" aria-label="Telegram Channel" title="Telegram Channel"><FaTelegramPlane className="icon-telegram" /></a>
             <a href="https://t.me/ShelemaSmartBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram Smart Bot" title="Telegram Smart Bot"><FaTelegram className="icon-telegram" /></a>
-            <a href="http://www.youtube.com/@shelemalyrics" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><FaYoutube className="icon-youtube" /></a>
+            <a href="https://www.youtube.com/@shelemalyrics" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><FaYoutube className="icon-youtube" /></a>
             <a href="https://tiktok.com/@shelema.lyrics" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><FaTiktok className="icon-tiktok" /></a>
             <a href="https://www.facebook.com/profile.php?id=100092282975303" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><FaFacebook className="icon-facebook" /></a>
             <a href="https://twitter.com/AgariShele87611" target="_blank" rel="noopener noreferrer" aria-label="Twitter/X @AgariShele87611" title="Twitter/X"><FaTwitter className="icon-twitter" /></a>
@@ -99,7 +112,7 @@ function Footer() {
 
         {/* Direct Contact Channels */}
         <div className="footer-links-group">
-          <h4>{t.footer.connect}</h4>
+          <h2>{t.footer.connect}</h2>
           <ul>
             <li>
               <a

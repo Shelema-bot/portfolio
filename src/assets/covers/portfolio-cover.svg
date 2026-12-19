@@ -42,7 +42,7 @@
     <circle cx="108" cy="126" r="6" fill="#10b981"/>
     <!-- URL bar -->
     <rect x="124" y="118" width="310" height="16" rx="8" fill="rgba(255,255,255,0.08)"/>
-    <text x="134" y="130" font-family="monospace" font-size="9" fill="rgba(196,181,253,0.6)">shelema-ageri-portfolio.vercel.app</text>
+    <text x="134" y="130" font-family="monospace" font-size="9" fill="rgba(196,181,253,0.6)">shelemaageri.vercel.app</text>
 
     <!-- Wireframe layout inside browser -->
     <!-- Nav bar wireframe -->

@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
+import { useDocumentSEO } from '../../hooks/useDocumentSEO';
 import './NotFound.css';
 
 export default function NotFound() {
+  useDocumentSEO({
+    title: 'Page Not Found | Shelema Dev',
+    description: 'The requested page could not be found on Shelema Dev.',
+    path: '/404',
+    robots: 'noindex, nofollow',
+  });
   return (
     <div className="notfound-page">
       <div className="notfound-content">

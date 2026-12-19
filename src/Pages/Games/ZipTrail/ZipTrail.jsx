@@ -3,9 +3,16 @@ import Navbar from "../../../Components/Navbar/Navbar.jsx";
 import Footer from "../../../Components/Footer/Footer.jsx";
 import SearchModal from "../../../Components/SearchModal/SearchModal.jsx";
 import ZipTrailGame from "./ZipTrailGame.jsx";
+import { useDocumentSEO } from "../../../hooks/useDocumentSEO.js";
 import "./ZipTrail.css";
 
 function ZipTrail() {
+  useDocumentSEO({
+    title: "Zip Trail Puzzle Game | Shelema Dev",
+    description:
+      "Play Zip Trail, an interactive path-filling logic puzzle game built with React by Shelema Ageri (Shelema Dev).",
+    path: "/games/zip-trail",
+  });
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (

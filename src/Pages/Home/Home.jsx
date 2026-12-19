@@ -16,8 +16,10 @@ import { useLanguage } from "../../context/LanguageContext";
 import profilePhoto from "../../assets/input_file_0.png";
 import cvPdf from "../../assets/Shelema_Ageri_CV.pdf";
 import { useFetch } from '../../hooks/useApi';
+import { useDocumentSEO } from "../../hooks/useDocumentSEO";
 
 function Home() {
+  useDocumentSEO({ path: "/" });
   const { lang, t } = useLanguage();
   const { data: profile } = useFetch('/profile');
 
@@ -154,7 +156,7 @@ function Home() {
             </a>
 
             <a
-              href={profile?.socials?.linkedin || "https://www.linkedin.com/in/shelema-agari-72aa40444/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B9CskwHofQQ%2BfhdreaeLRiw%3D%3D"}
+              href={profile?.socials?.linkedin || "https://www.linkedin.com/in/shelema-agari-72aa40444/"}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
@@ -221,7 +223,11 @@ function Home() {
               <div className="portrait-avatar-halo">
                 <img
                   src={profilePhoto}
-                  alt="Shelema Ageri - Full Stack MERN Developer"
+                  alt="Portrait of Shelema Ageri, aspiring full-stack MERN web developer and Computer Science student"
+                  width="320"
+                  height="320"
+                  decoding="async"
+                  fetchPriority="high"
                   className="portrait-transparent-img"
                 />
               </div>

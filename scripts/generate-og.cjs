@@ -1,25 +1,27 @@
 const sharp = require('sharp');
 const path = require('path');
-const fs = require('fs');
 
 const width = 1200;
 const height = 630;
 
-// SVG with text
 const svg = `
-<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="${width}" height="${height}" fill="#050816"/>
-  <!-- Grid lines decoration -->
-  <line x1="0" y1="${height/2}" x2="${width}" y2="${height/2}" stroke="#7C3AED" stroke-opacity="0.1" stroke-width="1"/>
-  <line x1="${width/2}" y1="0" x2="${width/2}" y2="${height}" stroke="#7C3AED" stroke-opacity="0.1" stroke-width="1"/>
-  <!-- Accent circle -->
-  <circle cx="${width*0.85}" cy="${height*0.5}" r="180" fill="#7C3AED" fill-opacity="0.08"/>
-  <!-- Name -->
-  <text x="${width/2}" y="260" font-family="sans-serif" font-size="72" font-weight="700" fill="#ffffff" text-anchor="middle">Shelema Ageri</text>
-  <!-- Subtitle -->
-  <text x="${width/2}" y="360" font-family="sans-serif" font-size="36" font-weight="500" fill="#7C3AED" text-anchor="middle">Full-Stack Developer | Computer Vision &amp; AI</text>
-  <!-- URL -->
-  <text x="${width/2}" y="460" font-family="sans-serif" font-size="22" fill="#64748b" text-anchor="middle">shelemaageri.vercel.app</text>
+<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="55%" stop-color="#172554"/>
+      <stop offset="100%" stop-color="#4C1D95"/>
+    </linearGradient>
+  </defs>
+  <rect width="${width}" height="${height}" fill="url(#bg)"/>
+  <circle cx="1090" cy="110" r="200" fill="#7C3AED" fill-opacity="0.16"/>
+  <circle cx="110" cy="540" r="150" fill="#C4B5FD" fill-opacity="0.08"/>
+  <rect x="100" y="160" width="84" height="5" rx="2.5" fill="#7C3AED"/>
+  <text x="100" y="265" font-family="Arial, Segoe UI, sans-serif" font-size="82" font-weight="700" fill="#FFFFFF">Shelema Ageri</text>
+  <text x="100" y="335" font-family="Arial, Segoe UI, sans-serif" font-size="34" font-weight="600" fill="#C4B5FD">Shelema Dev — Aspiring Full-Stack Web Developer</text>
+  <text x="100" y="400" font-family="Arial, Segoe UI, sans-serif" font-size="26" font-weight="400" fill="#A78BFA">MERN Stack · React · Node.js · Express.js · MongoDB</text>
+  <text x="100" y="485" font-family="Arial, Segoe UI, sans-serif" font-size="28" font-weight="600" fill="#E2E8F0">shelemaageri.vercel.app</text>
+  <text x="100" y="530" font-family="Arial, Segoe UI, sans-serif" font-size="22" font-weight="400" fill="#94A3B8">Computer Science Student · Haramaya University</text>
 </svg>
 `;
 
@@ -29,4 +31,7 @@ sharp(Buffer.from(svg))
   .png()
   .toFile(outputPath)
   .then(() => console.log('og-image.png generated at', outputPath))
-  .catch(err => { console.error('Error generating og-image:', err); process.exit(1); });
+  .catch((err) => {
+    console.error('Error generating og-image:', err);
+    process.exit(1);
+  });

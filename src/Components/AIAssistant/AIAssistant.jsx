@@ -342,7 +342,15 @@ export default function AIAssistant() {
             <div className="ai-chat-header">
               <div className="ai-header-info">
                 <div className="ai-avatar-wrapper">
-                  <img src={profilePhoto} alt="Shelema Avatar" className="ai-avatar" />
+                  <img
+                    src={profilePhoto}
+                    alt="Shelema Dev AI assistant avatar"
+                    width="36"
+                    height="36"
+                    loading="lazy"
+                    decoding="async"
+                    className="ai-avatar"
+                  />
                 </div>
                 <div className="ai-header-text">
                   <h3 className="ai-header-title">

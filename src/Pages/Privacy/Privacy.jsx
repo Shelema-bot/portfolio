@@ -1,9 +1,16 @@
 import { Link } from "react-router-dom";
 import Navbar from "../../Components/Navbar/Navbar";
 import Footer from "../../Components/Footer/Footer";
+import { useDocumentSEO } from "../../hooks/useDocumentSEO";
 import "./Privacy.css";
 
 function Privacy() {
+  useDocumentSEO({
+    title: "Privacy & Cookie Policy | Shelema Dev",
+    description:
+      "Privacy and cookie policy for the portfolio website of Shelema Ageri (Shelema Dev).",
+    path: "/privacy",
+  });
   // Navbar requires onSearchOpen — no-op since search isn't needed on this standalone page
   const noop = () => {};
 

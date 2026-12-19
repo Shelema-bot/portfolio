@@ -1,8 +1,6 @@
 // Single source of truth for all project and searchable content data.
 // Used by SearchModal for fuzzy search and can be consumed by Projects page.
 
-import techstorePreview from "../assets/techstore_preview.jpg";
-import telegramBotPreview from "../assets/telegram_bot_preview.png";
 import bedoAcademyPreview from "../assets/covers/bedo-academy-cover.svg";
 import techElectronicsCover from "../assets/covers/tech-electronics-cover.svg";
 import smartBotCover from "../assets/covers/smart-bot-cover.svg";
@@ -42,6 +40,9 @@ export const projects = [
     liveUrl: "https://tech-electronics-ecommerce-frontend.vercel.app/",
     repoUrl: "https://github.com/Shelema-bot/tech-electronics-ecommerce",
     screenshot: techElectronicsCover,
+  },
+  {
+    id: "birr-recognition",
     title: "Ethiopian Birr Recognition",
     description:
       "Computer vision desktop app for classifying Ethiopian banknote denominations using MobileNetV2 and YOLOv8.",

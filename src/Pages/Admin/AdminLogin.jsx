@@ -1,9 +1,16 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAdminAuth } from '../../context/AdminAuthContext';
+import { useDocumentSEO } from '../../hooks/useDocumentSEO';
 import './Admin.css';
 
 export default function AdminLogin() {
+  useDocumentSEO({
+    title: 'Admin Login | Shelema Dev',
+    description: 'Private admin area.',
+    path: '/admin/login',
+    robots: 'noindex, nofollow',
+  });
   const { login } = useAdminAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');

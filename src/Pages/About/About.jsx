@@ -77,7 +77,7 @@ function About() {
               <div className="info-icon-box">{cardIcons[index]}</div>
               <div className="info-card-text">
                 <div className="info-card-top">
-                  <h4>{card.title}</h4>
+                  <h3>{card.title}</h3>
                   <span className="card-badge">{card.badge}</span>
                 </div>
                 <div className="info-detail">{card.detail}</div>

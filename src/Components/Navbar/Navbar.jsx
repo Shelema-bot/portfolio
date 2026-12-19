@@ -175,7 +175,14 @@ function Navbar({ onSearchOpen }) {
               }}
             >
               <div className="logo-avatar-frame">
-                <img src={profilePhoto} alt="Shelema Ageri" className="logo-avatar" />
+                <img
+                  src={profilePhoto}
+                  alt="Shelema Ageri — Shelema Dev logo"
+                  width="38"
+                  height="38"
+                  decoding="async"
+                  className="logo-avatar"
+                />
               </div>
               <span className="logo-text">Shelema</span>
               <span className="logo-dot">.</span>

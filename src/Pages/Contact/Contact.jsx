@@ -101,7 +101,7 @@ function Contact() {
           <div className="contact-status-card glass-card">
             <span className="live-indicator"></span>
             <div>
-              <h4>{t.hero.status}</h4>
+              <h3>{t.hero.status}</h3>
               <p>Addis Ababa & Haramaya, Ethiopia</p>
             </div>
           </div>
@@ -177,7 +177,7 @@ function Contact() {
           <div className="contact-socials-card glass-card">
             <div className="socials-card-header">
               <span className="socials-badge-dot"></span>
-              <h4>{t.contact.followUs || "Follow Us & Social Channels"}</h4>
+              <h3>{t.contact.followUs || "Follow Us & Social Channels"}</h3>
             </div>
             <p className="socials-card-desc">
               {t.contact.followSubtitle || "Connect with me across all my official professional & social profiles:"}
@@ -185,7 +185,7 @@ function Contact() {
 
             <div className="social-chips-grid">
               <a
-                href="https://www.linkedin.com/in/shelema-agari-72aa40444/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B9CskwHofQQ%2BfhdreaeLRiw%3D%3D"
+                href="https://www.linkedin.com/in/shelema-agari-72aa40444/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-chip linkedin"
@@ -218,7 +218,7 @@ function Contact() {
               </a>
 
               <a
-                href="http://www.youtube.com/@shelemalyrics"
+                href="https://www.youtube.com/@shelemalyrics"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-chip youtube"
