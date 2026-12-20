@@ -75,4 +75,39 @@ const profileSchema = z.object({
   resumeUrl: z.string().optional()
 });
 
-module.exports = { loginSchema, contactSchema, projectSchema, projectUpdateSchema, skillSchema, skillUpdateSchema, experienceSchema, experienceUpdateSchema, profileSchema };
+const safeImageUrl = z
+  .string()
+  .trim()
+  .max(1000)
+  .refine((val) => {
+    if (!val) return true;
+    if (val.startsWith('/')) return true;
+    try {
+      const parsed = new URL(val);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }, 'Image URL must be an http(s) URL or relative path');
+
+const postSchema = z.object({
+  title: z.string().trim().min(1, 'Title is required').max(180),
+  slug: z.string().trim().max(160).optional(),
+  excerpt: z.string().trim().max(400).optional(),
+  content: z.string().min(1, 'Article content is required').max(200000),
+  coverImage: safeImageUrl.optional(),
+  category: z.string().trim().min(1).max(60).optional(),
+  tags: z.array(z.string().trim().min(1).max(40)).max(12).optional(),
+  status: z.enum(['draft', 'published']).optional(),
+  publishedAt: z.string().datetime({ offset: true }).nullable().optional(),
+  seoTitle: z.string().trim().max(120).optional(),
+  seoDescription: z.string().trim().max(300).optional(),
+});
+
+const postUpdateSchema = postSchema.partial();
+
+const postStatusSchema = z.object({
+  status: z.enum(['draft', 'published']),
+});
+
+module.exports = { loginSchema, contactSchema, projectSchema, projectUpdateSchema, skillSchema, skillUpdateSchema, experienceSchema, experienceUpdateSchema, profileSchema, postSchema, postUpdateSchema, postStatusSchema };

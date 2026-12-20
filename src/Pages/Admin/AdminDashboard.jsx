@@ -41,6 +41,14 @@ export default function AdminDashboard() {
           <div className="admin-stat-number">{stats?.unreadMessages ?? 0}</div>
           <div className="admin-stat-label">Unread Messages</div>
         </div>
+        <div className="admin-stat-card">
+          <div className="admin-stat-number">{stats?.publishedPosts ?? 0}</div>
+          <div className="admin-stat-label">Published Articles</div>
+        </div>
+        <div className="admin-stat-card">
+          <div className="admin-stat-number">{stats?.draftPosts ?? 0}</div>
+          <div className="admin-stat-label">Draft Articles</div>
+        </div>
       </div>
 
       <div className="admin-section-header">

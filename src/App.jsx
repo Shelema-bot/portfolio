@@ -24,12 +24,15 @@ import ScrollReveal from "./Components/ScrollReveal/ScrollReveal";
 
 // Lazy-load secondary and private routes to reduce initial bundle size on /
 const ZipTrail = lazy(() => import("./Pages/Games/ZipTrail/ZipTrail"));
+const Blog = lazy(() => import("./Pages/Blog/Blog"));
+const BlogPost = lazy(() => import("./Pages/Blog/BlogPost"));
 const Privacy = lazy(() => import("./Pages/Privacy/Privacy"));
 const NotFound = lazy(() => import("./Pages/NotFound/NotFound"));
 const AdminLogin = lazy(() => import("./Pages/Admin/AdminLogin"));
 const AdminLayout = lazy(() => import("./Pages/Admin/AdminLayout"));
 const AdminDashboard = lazy(() => import("./Pages/Admin/AdminDashboard"));
 const AdminProjects = lazy(() => import("./Pages/Admin/AdminProjects"));
+const AdminBlog = lazy(() => import("./Pages/Admin/AdminBlog"));
 const AdminSkills = lazy(() => import("./Pages/Admin/AdminSkills"));
 const AdminExperience = lazy(() => import("./Pages/Admin/AdminExperience"));
 const AdminProfile = lazy(() => import("./Pages/Admin/AdminProfile"));
@@ -86,12 +89,15 @@ function App() {
                   </div>
                 }
               />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/games/zip-trail" element={<ZipTrail />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/admin/login" element={<AdminLogin />} />
               <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
                 <Route index element={<Navigate to="/admin/dashboard" replace />} />
                 <Route path="dashboard" element={<AdminDashboard />} />
+                <Route path="blog" element={<AdminBlog />} />
                 <Route path="projects" element={<AdminProjects />} />
                 <Route path="skills" element={<AdminSkills />} />
                 <Route path="experience" element={<AdminExperience />} />

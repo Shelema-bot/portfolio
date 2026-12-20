@@ -414,6 +414,20 @@ function Navbar({ onSearchOpen }) {
 
               <li>
                 <Link
+                  to="/blog"
+                  className={`nav-route-link ${
+                    location.pathname === "/blog" || location.pathname.startsWith("/blog/")
+                      ? "active"
+                      : ""
+                  }`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {t.nav.blog || "Blog"}
+                </Link>
+              </li>
+
+              <li>
+                <Link
                   to="/games/zip-trail"
                   className={`nav-route-link ${location.pathname === "/games/zip-trail" ? "active" : ""}`}
                   onClick={() => setMenuOpen(false)}

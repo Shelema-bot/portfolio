@@ -3,13 +3,14 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAdminAuth } from '../../context/AdminAuthContext';
 import { useDocumentSEO } from '../../hooks/useDocumentSEO';
 import {
-  FaTachometerAlt, FaProjectDiagram, FaStar, FaBriefcase,
+  FaTachometerAlt, FaNewspaper, FaProjectDiagram, FaStar, FaBriefcase,
   FaUser, FaEnvelope, FaSignOutAlt, FaBars, FaTimes
 } from 'react-icons/fa';
 import './Admin.css';
 
 const NAV_LINKS = [
   { to: '/admin/dashboard', icon: <FaTachometerAlt />, label: 'Dashboard' },
+  { to: '/admin/blog', icon: <FaNewspaper />, label: 'Blog Management' },
   { to: '/admin/projects', icon: <FaProjectDiagram />, label: 'Projects' },
   { to: '/admin/skills', icon: <FaStar />, label: 'Skills' },
   { to: '/admin/experience', icon: <FaBriefcase />, label: 'Experience' },
