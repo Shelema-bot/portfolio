@@ -34,7 +34,7 @@ export function AdminAuthProvider({ children }) {
   const logout = async () => {
     await fetch(`${API_BASE}/api/auth/logout`, { method: 'POST', credentials: 'include' });
     setAdmin(null);
-    window.location.href = '/admin/login';
+    window.location.href = '/enyuuati/login';
   };
 
   return (

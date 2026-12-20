@@ -14,8 +14,27 @@ const uploadRoutes = require('./routes/upload');
 const app = express();
 
 app.use(helmet());
+const envOrigins = (process.env.FRONTEND_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+const allowedOrigins = new Set([
+  ...envOrigins,
+  'https://shelemaageri.vercel.app',
+  ...(process.env.NODE_ENV !== 'production' ? ['http://localhost:5173'] : []),
+]);
+if (allowedOrigins.size === 0) allowedOrigins.add('http://localhost:5173');
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  origin(origin, callback) {
+    // Allow non-browser requests (no Origin header) and explicitly allowed origins
+    if (!origin) return callback(null, true);
+    const normalized = origin.replace(/\/+$/, '');
+    if (allowedOrigins.has(normalized)) {
+      return callback(null, true);
+    }
+    return callback(null, false);
+  },
   credentials: true
 }));
 app.use(express.json());

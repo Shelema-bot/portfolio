@@ -93,9 +93,9 @@ function App() {
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/games/zip-trail" element={<ZipTrail />} />
               <Route path="/privacy" element={<Privacy />} />
-              <Route path="/admin/login" element={<AdminLogin />} />
-              <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
-                <Route index element={<Navigate to="/admin/dashboard" replace />} />
+              <Route path="/enyuuati/login" element={<AdminLogin />} />
+              <Route path="/enyuuati" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
+                <Route index element={<Navigate to="/enyuuati/dashboard" replace />} />
                 <Route path="dashboard" element={<AdminDashboard />} />
                 <Route path="blog" element={<AdminBlog />} />
                 <Route path="projects" element={<AdminProjects />} />

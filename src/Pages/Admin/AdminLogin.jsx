@@ -8,7 +8,7 @@ export default function AdminLogin() {
   useDocumentSEO({
     title: 'Admin Login | Shelema Dev',
     description: 'Private admin area.',
-    path: '/admin/login',
+    path: '/enyuuati/login',
     robots: 'noindex, nofollow',
   });
   const { login } = useAdminAuth();
@@ -24,7 +24,7 @@ export default function AdminLogin() {
     setError('');
     const result = await login(email, password);
     if (result.ok) {
-      navigate('/admin/dashboard');
+      navigate('/enyuuati/dashboard');
     } else {
       setError(result.error || 'Invalid credentials');
     }

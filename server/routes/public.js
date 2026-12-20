@@ -169,7 +169,11 @@ router.get('/posts/:slug', async (req, res) => {
 // Dynamic sitemap XML for published blog posts only (never includes drafts or /admin)
 router.get('/sitemap-blog.xml', async (req, res) => {
   try {
-    const siteUrl = (process.env.FRONTEND_URL || 'https://shelemaageri.vercel.app').replace(/\/+$/, '');
+    const configuredOrigin = (process.env.FRONTEND_URL || '')
+      .split(',')
+      .map((origin) => origin.trim().replace(/\/+$/, ''))
+      .find(Boolean);
+    const siteUrl = configuredOrigin || 'https://shelemaageri.vercel.app';
     const posts = await Post.find({ status: 'published' })
       .select('slug updatedAt publishedAt')
       .sort({ publishedAt: -1, updatedAt: -1 })

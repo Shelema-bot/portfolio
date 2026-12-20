@@ -9,20 +9,20 @@ import {
 import './Admin.css';
 
 const NAV_LINKS = [
-  { to: '/admin/dashboard', icon: <FaTachometerAlt />, label: 'Dashboard' },
-  { to: '/admin/blog', icon: <FaNewspaper />, label: 'Blog Management' },
-  { to: '/admin/projects', icon: <FaProjectDiagram />, label: 'Projects' },
-  { to: '/admin/skills', icon: <FaStar />, label: 'Skills' },
-  { to: '/admin/experience', icon: <FaBriefcase />, label: 'Experience' },
-  { to: '/admin/profile', icon: <FaUser />, label: 'Profile' },
-  { to: '/admin/messages', icon: <FaEnvelope />, label: 'Messages' },
+  { to: '/enyuuati/dashboard', icon: <FaTachometerAlt />, label: 'Dashboard' },
+  { to: '/enyuuati/blog', icon: <FaNewspaper />, label: 'Blog Management' },
+  { to: '/enyuuati/projects', icon: <FaProjectDiagram />, label: 'Projects' },
+  { to: '/enyuuati/skills', icon: <FaStar />, label: 'Skills' },
+  { to: '/enyuuati/experience', icon: <FaBriefcase />, label: 'Experience' },
+  { to: '/enyuuati/profile', icon: <FaUser />, label: 'Profile' },
+  { to: '/enyuuati/messages', icon: <FaEnvelope />, label: 'Messages' },
 ];
 
 export default function AdminLayout() {
   useDocumentSEO({
     title: 'Admin Panel | Shelema Dev',
     description: 'Private admin panel.',
-    path: '/admin',
+    path: '/enyuuati',
     robots: 'noindex, nofollow',
   });
   const { admin, logout } = useAdminAuth();

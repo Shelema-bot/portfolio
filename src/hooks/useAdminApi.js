@@ -10,7 +10,7 @@ export async function adminFetch(path, options = {}) {
     }
   });
   if (res.status === 401) {
-    window.location.href = '/admin/login';
+    window.location.href = '/enyuuati/login';
     return { ok: false, status: 401 };
   }
   const data = await res.json().catch(() => ({}));

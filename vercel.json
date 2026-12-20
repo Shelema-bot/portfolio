@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "headers": [
     {
-      "source": "/admin(.*)",
+      "source": "/enyuuati(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
